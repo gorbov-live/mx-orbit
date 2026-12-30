@@ -18,8 +18,8 @@
   <title>MX ORBIT — жесты и диктовка для MX Master на Mac и Windows</title>
   <meta name="description" content="Открывайте меню у курсора, переключайте приложения колесом и диктуйте без интернета. Скачайте MX ORBIT для Mac или тестовую версию для Windows x64.">
   <link rel="icon" type="image/png" href="media/icon.png">
-  <link rel="stylesheet" href="orbit.css?v=3">
-  <script defer src="orbit.js?v=2"></script>
+  <link rel="stylesheet" href="orbit.css?v=4">
+  <script defer src="orbit.js?v=3"></script>
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -60,7 +60,7 @@
         <p>Круговое меню, жесты и диктовка<br class="wide"> для Logitech MX Master.</p>
         <div class="actions">
           <div>
-            <a class="primary" href="https://github.com/gorbov-live/mx-orbit/releases/download/v0.16.0/MX-ORBIT-arm64.dmg" download aria-label="Скачать для Mac, DMG, версия 0.16.0"><svg aria-hidden="true"><use href="#download"/></svg><span><span class="long-label">Скачать для </span>Mac</span></a>
+            <a class="primary" href="https://github.com/gorbov-live/mx-orbit/releases/download/v0.17.0/MX-ORBIT-arm64.dmg" download aria-label="Скачать для Mac, DMG, версия 0.17.0"><svg aria-hidden="true"><use href="#download"/></svg><span><span class="long-label">Скачать для </span>Mac</span></a>
             <div class="requirements">macOS 26+ <i></i> Apple Silicon</div>
           </div>
           <div>
@@ -95,7 +95,7 @@
           <svg aria-hidden="true"><use href="#stack"/></svg>
           <span id="label2">Переключение колесом</span>
           <svg class="chevron" aria-hidden="true"><use href="#more"/></svg>
-          <span id="desc2">Переключайте приложения главным колесом, а вкладки в Chrome — боковым.</span>
+          <span id="desc2">Листайте кадры в Resolve, меняйте размер кисти в Photoshop и масштаб холста в Figma.</span>
         </button>
         <button role="tab" id="tab3" data-feature="dictation" aria-selected="false" tabindex="-1" aria-controls="panel3" aria-labelledby="label3" aria-describedby="desc3">
           <svg aria-hidden="true"><use href="#mic"/></svg>
@@ -126,7 +126,7 @@
         </div>
         <div class="info">
           <h2>Меню под<br>курсором</h2>
-          <p>Зажмите кнопку под большим пальцем и не двигайте мышь треть секунды. Наведите курсор на нужный сектор и отпустите кнопку.</p>
+          <p>Зажмите кнопку под большим пальцем и удерживайте её примерно треть секунды. Наведите курсор на нужный сектор и отпустите кнопку.</p>
           <p id="menu-copy" aria-live="polite">В Chrome верхний сектор вернёт закрытую вкладку. Выберите Premiere Pro или Codex и посмотрите, как изменится меню.</p>
           <a class="chapter" href="media/demo.mp4#t=8" data-film="8"><svg aria-hidden="true"><use href="#play"/></svg>Меню в работе <span>0:08</span></a>
         </div>
@@ -157,7 +157,7 @@
         </div>
         <div class="info"><h2>Переключайтесь<br>колесом</h2>
           <p>Зажмите кнопку под большим пальцем и прокрутите основное колесо. Отпустите кнопку, когда выделится нужное приложение. Для отмены нажмите Esc.</p>
-          <p>Без удержания кнопки главное колесо прокручивает страницу как обычно. Переключение вкладок в Chrome настраивается отдельно.</p>
+          <p>В разделе «Колёса» задайте действие каждого колеса для разных программ. В Chrome для бокового колеса можно выбрать «Вкладки».</p>
           <a class="chapter" href="media/demo.mp4#t=13.1" data-film="13.1"><svg aria-hidden="true"><use href="#play"/></svg>Карусель приложений <span>0:13</span></a>
         </div>
       </article>
@@ -220,18 +220,33 @@
     </div>
   </section>
 
+  <section id="studio" class="wrap studio" aria-labelledby="studio-heading">
+    <div>
+      <a class="release-link" href="https://github.com/gorbov-live/mx-orbit/releases/tag/v0.17.0">Новое на Mac · 0.17.0 <svg aria-hidden="true"><use href="#open"/></svg></a>
+      <h2 id="studio-heading">Регуляторы<br>в круговом меню</h2>
+      <p>Наведите курсор на сектор и крутите основное колесо. В центре круга появится значение или число шагов.</p>
+      <div class="studio-options" role="group" aria-label="Примеры регуляторов">
+        <button type="button" aria-pressed="true" data-dial="volume">Громкость</button>
+        <button type="button" aria-pressed="false" data-dial="timeline">Таймлайн</button>
+        <button type="button" aria-pressed="false" data-dial="devices">Устройства</button>
+      </div>
+      <p id="dial-caption" aria-live="polite">В универсальном меню крутите колесо над динамиком. Шкала показывает громкость Mac.</p>
+    </div>
+    <img id="dial-example" loading="lazy" src="media/dial-volume.png" width="410" height="410" alt="Пример регулировки громкости на Mac, 64%">
+  </section>
+
   <section class="install" id="install">
     <div class="wrap split" id="mac">
       <div class="install-title">
         <img src="media/icon.png" alt="" width="90" height="90" loading="lazy">
         <h2>Установка на Mac</h2>
         <p>macOS 26 или новее<br>Apple Silicon, начиная с M1</p>
-        <a class="primary" href="https://github.com/gorbov-live/mx-orbit/releases/download/v0.16.0/MX-ORBIT-arm64.dmg" download><svg aria-hidden="true"><use href="#download"/></svg>Скачать DMG</a>
-        <div class="version">0.16.0 <i></i> 45,2 МБ <i></i> <a href="https://github.com/gorbov-live/mx-orbit/releases/download/v0.16.0/SHA256SUMS" download>SHA-256</a></div>
+        <a class="primary" href="https://github.com/gorbov-live/mx-orbit/releases/download/v0.17.0/MX-ORBIT-arm64.dmg" download><svg aria-hidden="true"><use href="#download"/></svg>Скачать DMG</a>
+        <div class="version">0.17.0 <i></i> 45,6 МБ <i></i> <a href="https://github.com/gorbov-live/mx-orbit/releases/download/v0.17.0/SHA256SUMS" download>SHA-256</a></div>
       </div>
       <div>
         <ol class="steps">
-          <li><h3>Перенесите MX ORBIT в «Программы»</h3><p>Откройте DMG, перетащите приложение в Applications и запустите установленную копию. Модели диктовки уже внутри.</p>
+          <li><h3>Перенесите MX ORBIT в «Программы»</h3><p>При обновлении сначала завершите MX ORBIT. Откройте DMG, перетащите приложение в Applications и запустите установленную копию. macOS может запросить разрешения повторно.</p>
             <details class="security"><summary>Если macOS не может проверить разработчика</summary><p>У сборки локальная подпись. Apple её не проверяла. Если вы доверяете источнику, после попытки запуска откройте «Системные настройки» → «Конфиденциальность и безопасность». В разделе «Безопасность» найдите MX ORBIT и подтвердите открытие по <a href="https://support.apple.com/ru-ru/guide/mac-help/mh40616/mac" target="_blank" rel="noopener noreferrer">инструкции Apple</a>. Если система сообщает о вредоносном ПО или повреждении файла, остановитесь.</p></details>
           </li>
           <li><h3>Настройте доступ</h3><p>Для жестовой кнопки нужен мониторинг ввода, для дополнительных кнопок, прокрутки, управления окнами и вставки текста — универсальный доступ. Микрофон можно разрешить отдельно во вкладке «Голос».</p></li>
@@ -241,7 +256,7 @@
             <p id="usb" hidden>Откройте «Подключение» → «Настроить мышь». Включите режим приёмника, выберите «Кнопку меню» и включите «Жесты на кнопке меню». Назначения работают на всех мышах, пока приёмник подключён и нет MX Master по Bluetooth. Кнопкой под большим пальцем управляет Options+.</p>
           </li>
         </ol>
-        <a class="manual" href="https://github.com/gorbov-live/mx-orbit/releases/download/v0.16.0/MX-ORBIT-Install.pdf" target="_blank" rel="noopener">Памятка по установке <span>PDF</span><svg aria-hidden="true"><use href="#open"/></svg></a>
+        <a class="manual" href="https://github.com/gorbov-live/mx-orbit/releases/download/v0.17.0/MX-ORBIT-Install.pdf" target="_blank" rel="noopener">Памятка по установке <span>PDF</span><svg aria-hidden="true"><use href="#open"/></svg></a>
       </div>
     </div>
     <div class="wrap split" id="windows">
@@ -264,23 +279,23 @@
   <section id="faq" class="wrap split faq">
     <h2>Вопросы о версии для Mac</h2>
     <div>
-      <details><summary>Какие мыши поддерживаются?</summary><p>MX ORBIT распознаёт MX Master первого поколения, 2S, 3, 3S и 4, включая известные варианты для Mac и Business. При подключении по Bluetooth приложение проверяет доступность жестовой кнопки. На MX Master 4 используйте физическую кнопку. Панель Actions Ring сохраняет своё назначение. Если она недоступна, можно выключить автоподключение по Bluetooth и назначить дополнительную кнопку.</p><p>В предыдущих версиях прямое управление проверяли на реальной MX Master 3S. Для версии 0.16.0 смоделировали обмен с десятью вариантами устройств. Проверка на каждой реальной модели ещё впереди.</p></details>
-      <details><summary>Для каких программ есть готовые меню?</summary><p>Для Chrome, Finder, Codex, Blender и Premiere Pro 26 есть отдельные наборы действий. Для остальных программ открывается общее меню. Все шесть меню можно менять в редакторе.</p><p>Жесты настраиваются отдельно. Можно добавить свою программу и переопределить даже один жест. Если вы меняли горячие клавиши в программе, проверьте, совпадают ли они с настройками MX ORBIT.</p></details>
+      <details><summary>Какие мыши поддерживаются?</summary><p>MX ORBIT распознаёт MX Master первого поколения, 2S, 3, 3S и 4, включая известные варианты для Mac и Business. При подключении по Bluetooth приложение проверяет доступность жестовой кнопки. На MX Master 4 используйте физическую кнопку. Панель Actions Ring сохраняет своё назначение. Если она недоступна, можно выключить автоподключение по Bluetooth и назначить дополнительную кнопку.</p><p>В предыдущих версиях прямое управление проверяли на реальной MX Master 3S. Для версии 0.17.0 смоделировали обмен с десятью вариантами устройств. Проверка на каждой реальной модели ещё впереди.</p></details>
+      <details><summary>Для каких программ есть готовые меню?</summary><p>В версии для Mac есть универсальное меню и 17 профилей. Для дизайна — Figma Desktop, Photoshop, Illustrator, Sketch, Canva Desktop и CorelDRAW. Для видео — Premiere Pro, DaVinci Resolve, After Effects и Final Cut Pro. Для 3D — Blender, Maya и SketchUp. Также есть Chrome, Finder, Codex и Visual Studio Code.</p><p>Все меню можно изменить. При работе в веб-версии Figma или Canva действует профиль браузера.</p><p>Жесты настраиваются отдельно. Можно добавить свою программу и переопределить даже один жест. Если вы меняли горячие клавиши в программе, проверьте, совпадают ли они с настройками MX ORBIT.</p></details>
       <details><summary>Как найти команду, если не помню сочетание клавиш?</summary><p>Откройте «Команды» → «Загрузить меню». Введите часть названия. MX ORBIT покажет доступные пункты меню активной программы и их сочетания клавиш, если они назначены. Для загрузки нужен «Универсальный доступ», а для запуска команды — ваше подтверждение.</p></details>
       <details><summary>Что можно назначить на кнопку или жест?</summary><p>Запуск программы, открытие папки, файла или ссылки, сочетание клавиш, управление звуком, быструю команду Apple или голосовой режим. В Codex можно вставлять заготовки запросов для плана и проверки кода. Запрос отправляете вы.</p><p>Чтобы держать документы и сайты под рукой, добавьте до восьми файлов, папок или ссылок в «Избранное».</p></details>
       <details><summary>Какие языки поддерживает диктовка?</summary><p>Русский и английский. В режиме «Авто» приложение определяет язык в начале записи. Одна запись длится до минуты и распознаётся на одном языке. Для смены языка начните новую запись.</p><p>По умолчанию перед вставкой открывается черновик. Можно включить «Вставлять сразу». Клавиша Esc отменяет диктовку.</p></details>
-      <details><summary>Что происходит с записью экрана и звуком?</summary><p>Для эффекта стекла при вызове меню или карусели приложение берёт один кадр области под панелью. Кадр хранится в памяти до закрытия. Без этого разрешения работает системное стекло.</p><p>Микрофон включается по вашему действию. Распознавание идёт на Mac. Приложение не сохраняет аудиозаписи и историю диктовки.</p></details>
+      <details><summary>Что происходит с записью экрана и звуком?</summary><p>Для эффекта стекла при вызове меню или карусели приложение берёт один кадр области под панелью. Кадр хранится в памяти до закрытия. Без этого разрешения работает системное стекло.</p><p>Микрофон включается по вашему действию. Распознавание идёт на Mac. Приложение не сохраняет аудиозаписи и историю диктовки. Правила из «Голос → Словарь» входят в экспорт настроек. После подтверждения голосового маркера экспериментальная панель Premiere Pro передаёт комментарий через временный файл на Mac.</p></details>
       <details><summary>Как запустить голосовую команду?</summary><p>В круговом меню наведите курсор на «Команды» и ведите его дальше, к значку звуковой волны. Скажите команду, остановите запись и проверьте действие. Чтобы его подтвердить, нажмите «Выполнить». Для каждой программы можно менять фразы и отключать команды.</p><p>Значок микрофона рядом запускает диктовку. В этом режиме фраза «Открой загрузки» останется текстом.</p></details>
       <details><summary>Как вставлять текст в Codex и Chrome?</summary><p>В разделе «Голос» включите «⌘V в Codex и Chrome». Поставьте курсор в поле и начните диктовку. Перед вставкой приложение проверяет окно, поле и позицию курсора.</p><p>Этот способ заменяет содержимое буфера обмена. Через четыре секунды MX ORBIT удалит временную копию, если буфер не менялся. Прежнее содержимое не восстановится. Кнопка «Скопировать» оставляет текст в буфере.</p></details>
-      <details><summary>Можно ли вернуть обычный средний клик?</summary><p>В разделе «Голос» выберите «Только из меню». Проверьте, чтобы нажатие колеса было свободно и в настройках кнопки меню. При совпадении назначений меню имеет приоритет. Системные назначения действуют на всех мышах.</p></details>
+      <details><summary>Можно ли вернуть обычный средний клик?</summary><p>На Mac откройте «Колёса», выберите приложение и включите «Оставить нажатие колеса программе». Для Blender, Maya и SketchUp это уже включено по умолчанию.</p><p>В разделе «Голос» выберите «Только из меню». Проверьте, чтобы нажатие колеса было свободно и в настройках кнопки меню. При совпадении назначений меню имеет приоритет. Системные назначения действуют на всех мышах.</p></details>
       <details><summary>Как проверить жесты без запуска команд?</summary><p>Откройте «Жесты» → «Проверить» и оставьте окно MX ORBIT активным. Приложение покажет, какой жест распознало. Чтобы вернуться к работе, нажмите «Готово».</p></details>
       <details><summary>Как приостановить управление?</summary><p>Нажмите <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>P</kbd> или выберите паузу в строке меню. При завершении сеанса MX ORBIT попытается вернуть прежнее назначение кнопки и запустить ранее работавший агент Options+. Оставьте мышь включённой до завершения.</p></details>
-      <details><summary>Как проверить скачанный файл?</summary><p>Сравните контрольную сумму DMG со значением ниже. В Терминале введите <code>shasum -a 256</code>, добавьте пробел, перетащите файл в окно Терминала и нажмите Return.</p><code class="hash">682120fe7e12af75c8a3a446b15a1ebc14676c52a714c610aa3b742552d30483</code></details>
+      <details><summary>Как проверить скачанный файл?</summary><p>Сравните контрольную сумму DMG со значением ниже. В Терминале введите <code>shasum -a 256</code>, добавьте пробел, перетащите файл в окно Терминала и нажмите Return.</p><code class="hash">9eb2af3e1574936d65268197a4e3509a254adf3ff069de6a855e7cc36207e4ed</code></details>
     </div>
   </section>
 </main>
 <footer class="wrap">
-  <div class="bottom"><a class="brand" href="#top"><img src="media/icon.png" width="38" height="38" alt="">MX ORBIT</a><a href="https://github.com/gorbov-live/mx-orbit#readme">GitHub</a><a href="https://github.com/gorbov-live/mx-orbit/issues">Сообщить об ошибке</a><a href="https://github.com/gorbov-live/mx-orbit/releases/tag/v0.16.0">О версии 0.16.0</a><a href="media/demo.mp4" data-film="0">Смотреть ролик</a></div>
+  <div class="bottom"><a class="brand" href="#top"><img src="media/icon.png" width="38" height="38" alt="">MX ORBIT</a><a href="https://github.com/gorbov-live/mx-orbit#readme">GitHub</a><a href="https://github.com/gorbov-live/mx-orbit/issues">Сообщить об ошибке</a><a href="https://github.com/gorbov-live/mx-orbit/releases/tag/v0.17.0">О версии 0.17.0</a><a href="media/demo.mp4" data-film="0">Смотреть ролик</a></div>
   <p>Независимое приложение для macOS и Windows. MX ORBIT не связано с Logitech или Telegram. Названия продуктов принадлежат их владельцам.</p>
 </footer>
 <dialog id="film" aria-labelledby="film-title">

@@ -1,14 +1,28 @@
 [![MX ORBIT. Меню, жесты и диктовка для Logitech MX Master. Смотреть ролик о версии для Mac, 48 секунд](media/cover.jpg)](https://gorbov-live.github.io/mx-orbit/#video)
 
 <p align="center">
-  <a href="https://github.com/gorbov-live/mx-orbit/releases/download/v0.16.0/MX-ORBIT-arm64.dmg"><img src="media/download.svg" width="216" height="48" alt="Скачать для Mac, DMG"></a>
+  <a href="https://github.com/gorbov-live/mx-orbit/releases/download/v0.17.0/MX-ORBIT-arm64.dmg"><img src="media/download.svg" width="216" height="48" alt="Скачать для Mac, DMG"></a>
   <a href="https://github.com/gorbov-live/mx-orbit/releases/download/windows-v0.1.0-alpha.2/MX-ORBIT-Windows-x64-0.1.0-alpha.2.zip"><img src="media/windows.svg" width="252" height="48" alt="Скачать для Windows, тестовая версия Alpha 2, ZIP"></a><br>
-  <a href="https://github.com/gorbov-live/mx-orbit/releases/tag/v0.16.0"><strong>Mac 0.16.0</strong></a> · macOS 26+ · Apple Silicon · 45,2 МБ<br>
+  <a href="https://github.com/gorbov-live/mx-orbit/releases/tag/v0.17.0"><strong>Mac 0.17.0</strong></a> · macOS 26+ · Apple Silicon · 45,6 МБ<br>
   <a href="https://github.com/gorbov-live/mx-orbit/releases/tag/windows-v0.1.0-alpha.2"><strong>Windows Alpha 2</strong></a> · тестовая версия · x64 · 40,5 МБ<br>
   <a href="https://gorbov-live.github.io/mx-orbit/">Сайт</a> · <a href="https://gorbov-live.github.io/mx-orbit/#video">Ролик · 0:48</a> · <a href="https://gorbov-live.github.io/mx-orbit/#install">Установка на Mac</a> · <a href="https://gorbov-live.github.io/mx-orbit/#windows">Установка на Windows</a>
 </p>
 
 **MX ORBIT** добавляет круговое меню, жесты и локальную диктовку на Logitech MX Master. Зажмите кнопку, чтобы открыть меню у курсора, или прокрутите колесо с зажатой кнопкой, чтобы перейти в другое приложение.
+
+## Новое в 0.17.0 для Mac
+
+Боковое колесо может листать кадры в DaVinci Resolve, менять размер кисти в Photoshop и приближать холст в Figma. Откройте **Колёса → Все программы → Готовые назначения…** и проверьте список. MX ORBIT предложит до 12 назначений и сохранит ваши настройки отдельных программ.
+
+<p align="center">
+  <a href="https://gorbov-live.github.io/mx-orbit/#studio"><img src="media/dial-volume.png" width="31%" alt="Уровень громкости в центре кругового меню"></a>
+  <a href="https://gorbov-live.github.io/mx-orbit/#studio"><img src="media/dial-timeline.png" width="31%" alt="Изменение масштаба таймлайна на три шага"></a>
+  <a href="https://gorbov-live.github.io/mx-orbit/#studio"><img src="media/dial-devices.png" width="31%" alt="Выбор аудиовыхода в меню"></a>
+</p>
+
+Чтобы попробовать [регуляторы Liquid Glass](https://gorbov-live.github.io/mx-orbit/#studio), откройте универсальное меню и крутите основное колесо над динамиком. Удержание открывает круг даже при небольшом сдвиге мыши. Задержку можно менять в настройках.
+
+[Что изменилось и как обновиться](https://github.com/gorbov-live/mx-orbit/releases/tag/v0.17.0)
 
 ## Windows · тестовая версия Alpha 2
 
@@ -37,7 +51,7 @@
 
 ### Что попробовать после установки
 
-- **Кнопка под большим пальцем.** Щёлкните, чтобы включить музыку или поставить её на паузу. Подержите кнопку треть секунды без движения, чтобы открыть меню. Наведите курсор на нужный сектор и отпустите кнопку.
+- **Кнопка под большим пальцем.** Щёлкните, чтобы включить музыку или поставить её на паузу. Удерживайте кнопку примерно треть секунды, чтобы открыть меню. Наведите курсор на нужный сектор и отпустите кнопку.
 - **Навигация.** Зажмите кнопку и сразу ведите мышь вправо, чтобы вернуться назад в Chrome, или влево, чтобы перейти вперёд. Вне браузера эти движения переключают окна.
 - **Смена приложения.** Зажмите кнопку и прокрутите главное колесо. Когда в карусели выделится нужное приложение, отпустите кнопку.
 - **Голос.** В круговом меню наведите курсор на «Команды» и ведите его дальше. Микрофон запускает диктовку, звуковая волна — голосовую команду. Фраза «Открой загрузки» в режиме диктовки останется текстом. В режиме команды папка откроется после нажатия «Выполнить».
@@ -46,7 +60,16 @@
 
 ### Настройка под программу
 
-Есть пять готовых меню для Chrome, Finder, Blender, Premiere Pro 26 и Codex. Для остальных программ используется общее меню. Все шесть меню можно редактировать.
+В MX ORBIT есть универсальное меню и 17 профилей программ. Все меню можно редактировать.
+
+| Задача | Программы |
+| --- | --- |
+| Дизайн | Figma Desktop, Photoshop, Illustrator, Sketch, Canva Desktop, CorelDRAW |
+| Монтаж и графика | Premiere Pro, DaVinci Resolve, Final Cut Pro, After Effects |
+| 3D | Blender, Maya, SketchUp |
+| Код, браузер и файлы | Visual Studio Code, Codex, Chrome, Finder |
+
+В Blender, Maya и SketchUp нажатие колеса по умолчанию остаётся у редактора. Чтобы изменить это, откройте **Колёса** и выберите программу. Для сайтов Figma и Canva действует профиль браузера. Сочетания рассчитаны на стандартную раскладку клавиш в редакторе. При своих назначениях проверьте их в меню программы.
 
 Во вкладке **Жесты** можно добавить другую программу и изменить для неё один жест. Остальные 11 сохранят общие настройки. В режиме **Жесты → Проверить** видны распознанные движения, а команды не выполняются.
 
@@ -56,15 +79,17 @@
 
 Для установки нужен только файл **MX-ORBIT-arm64.dmg**. Архивы Source code в разделе Releases содержат файлы этой страницы. Исходный код приложения остаётся закрытым.
 
-1. [Скачайте MX ORBIT для Apple Silicon](https://github.com/gorbov-live/mx-orbit/releases/download/v0.16.0/MX-ORBIT-arm64.dmg). Откройте DMG, перетащите приложение в «Программы» и запустите оттуда.
+Если обновляетесь, сохраните копию профилей и завершите прежнюю версию через строку меню. После замены macOS может снова запросить разрешения.
+
+1. [Скачайте MX ORBIT для Apple Silicon](https://github.com/gorbov-live/mx-orbit/releases/download/v0.17.0/MX-ORBIT-arm64.dmg). Откройте DMG, перетащите приложение в «Программы» и запустите оттуда.
 2. У этой сборки локальная подпись, она не проходила нотариализацию Apple. Если macOS не может проверить разработчика, для доверенной копии подтвердите открытие по [инструкции Apple](https://support.apple.com/ru-ru/guide/mac-help/mh40616/mac). При предупреждении о повреждении файла или вредоносном ПО остановитесь.
 3. Откройте MX ORBIT в строке меню. В разделе **Подключение** разрешите мониторинг ввода и универсальный доступ. Если нужна диктовка, во вкладке **Голос** разрешите микрофон. Для меню и диктовки выберите разные кнопки.
 
-[Контрольная сумма SHA-256](https://github.com/gorbov-live/mx-orbit/releases/download/v0.16.0/SHA256SUMS) · [Памятка по установке](https://github.com/gorbov-live/mx-orbit/releases/download/v0.16.0/MX-ORBIT-Install.pdf)
+[Контрольная сумма SHA-256](https://github.com/gorbov-live/mx-orbit/releases/download/v0.17.0/SHA256SUMS) · [Памятка по установке](https://github.com/gorbov-live/mx-orbit/releases/download/v0.17.0/MX-ORBIT-Install.pdf)
 
 ## Как подключить мышь к Mac
 
-MX ORBIT распознаёт **MX Master, 2S, 3, 3S и 4**. В предыдущих версиях прямое управление проверяли на реальной 3S. В 0.16.0 обмен с разными моделями проверяли на симуляторе. [Подробнее о совместимости](https://github.com/gorbov-live/mx-orbit/releases/tag/v0.16.0)
+MX ORBIT распознаёт **MX Master, 2S, 3, 3S и 4**. В предыдущих версиях прямое управление проверяли на реальной 3S. В 0.17.0 обмен с разными моделями проверяли на симуляторе. [Подробнее о совместимости](https://github.com/gorbov-live/mx-orbit/releases/tag/v0.17.0)
 
 **Bluetooth LE.** Подключите одну MX Master и дождитесь сообщения «Кнопка подключена». На время прямого управления MX ORBIT приостанавливает агент Options+ для всех устройств Logitech. На MX Master 4 используйте физическую жестовую кнопку. Панель Actions Ring сохраняет своё назначение.
 
@@ -73,6 +98,8 @@ MX ORBIT распознаёт **MX Master, 2S, 3, 3S и 4**. В предыдущ
 ## Приватность
 
 Обе версии распознают речь на русском и английском прямо на компьютере с помощью [TinyASR](https://github.com/dkaraush/tinyasr). Модели входят в комплект. Диктовка работает без интернета. MX ORBIT не ведёт историю расшифровок и не сохраняет звук.
+
+Правила личного словаря входят в экспорт настроек. Экспериментальная панель Premiere Pro после подтверждения передаёт комментарий к маркеру через временный файл на Mac.
 
 На Mac при вставке через ⌘V в Codex и Chrome текст заменяет содержимое буфера обмена. Через четыре секунды MX ORBIT удалит временную копию, если буфер не менялся. Прежнее содержимое не восстанавливается.
 

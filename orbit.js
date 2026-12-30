@@ -281,3 +281,15 @@ film.addEventListener('close', () => {
   if (location.hash === '#video') history.replaceState(null, '', location.pathname + location.search);
 });
 showLinkedFilm();
+
+const dialExamples = {
+  volume: [$('#dial-caption').textContent, $('#dial-example').alt],
+  timeline: ['В Premiere Pro крутите колесо над «Таймлайном». Число +3 означает три шага увеличения масштаба.', 'Масштаб таймлайна, три шага увеличения'],
+  devices: ['В меню «Звук» крутите колесо над «Выходом звука». Отпустите кнопку, чтобы выбрать устройство. Esc отменяет выбор.', 'Выбор выхода звука, динамики MacBook Pro']
+};
+selectGroup('[data-dial]', button => {
+  const name = button.dataset.dial;
+  const [caption, alt] = dialExamples[name];
+  showPic('#dial-example', 'dial-' + name, alt);
+  $('#dial-caption').textContent = caption;
+});

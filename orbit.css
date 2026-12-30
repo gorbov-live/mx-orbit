@@ -344,3 +344,25 @@ dialog p { color: #adafb6; text-align: center; padding: 0 16px 18px; font-size: 
   .trigger { font-size: 21px }
   .info p.fine { margin-top: 15px }
 }
+
+.studio { display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,1fr); align-items:center; gap:7%; padding-bottom:clamp(64px,7vw,100px); scroll-margin-top:44px }
+.studio .release-link { display:inline-flex; align-items:center; gap:6px; color:var(--copper); margin-bottom:18px; font-size:16px; font-weight:560 }
+.studio .release-link:hover { text-decoration:underline }
+.studio .release-link svg { width:16px; height:16px }
+.studio p { color:#c2c3ca; font-size:clamp(17px,1.35vw,19px); line-height:1.48; letter-spacing:-.014em; margin-top:20px; max-width:32em }
+.studio-options { display:flex; flex-wrap:wrap; gap:8px; margin-top:24px }
+.studio-options button { color:var(--muted); font-weight:550; border:1px solid var(--edge); border-radius:999px; padding:0 15px; min-height:44px }
+.studio-options button[aria-pressed=true] { color:#18191c; background:#fff0e6 }
+.studio-options button[aria-pressed=false]:hover { color:var(--copper) }
+#dial-caption { min-height:4.5em; margin-top:16px; color:var(--fg) }
+.studio img { width:min(100%,410px); height:auto; border-radius:9%; justify-self:center }
+@media (max-width:890px) {
+  .studio { gap:4% }
+  .studio-options { gap:4px }
+  .studio-options button { font-size:14px; padding:0 9px }
+}
+@media (max-width:760px) {
+  .studio { grid-template-columns:1fr; gap:16px; max-width:510px }
+  .studio-options button { flex:1; padding-inline:5px; font-size:clamp(13px,3.55vw,16px) }
+  .studio img { width:min(100%,360px) }
+}
