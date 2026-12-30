@@ -11,6 +11,8 @@ for (const [i, height] of [5,10,7,17,12,21,15,7,11,16,9,13,6,4].entries()) {
 }
 
 const tabs = all('[role=tab]');
+const examples = $('#examples');
+const nextExample = $('#next-example');
 function activateTab(target) {
   tabs.forEach(tab => {
     const active = tab === target;
@@ -18,16 +20,44 @@ function activateTab(target) {
     tab.tabIndex = active ? 0 : -1;
     document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
   });
+  const upcoming = tabs[(tabs.indexOf(target) + 1) % tabs.length];
+  nextExample.querySelector('span').textContent = upcoming.querySelector('span').textContent;
+  nextExample.setAttribute('aria-controls', upcoming.getAttribute('aria-controls'));
 }
+
+function openExample(target, scroll = true) {
+  activateTab(target);
+  const fragment = '#' + target.dataset.feature;
+  if (location.hash !== fragment) history.replaceState(null, '', fragment);
+  if (!scroll) return;
+  const panel = document.getElementById(target.getAttribute('aria-controls'));
+  panel.tabIndex = -1;
+  panel.focus({preventScroll:true});
+  examples.scrollIntoView({block:'start'});
+}
+
+function followFragment(event) {
+  if (event && new URL(event.newURL).hash !== location.hash) return;
+  const match = tabs.find(tab => '#' + tab.dataset.feature === location.hash);
+  if (match) openExample(match);
+}
+window.addEventListener('hashchange', followFragment);
+nextExample.onclick = () => {
+  const active = tabs.findIndex(tab => tab.getAttribute('aria-selected') === 'true');
+  openExample(tabs[(active + 1) % tabs.length]);
+};
 tabs.forEach((tab, i) => {
-  tab.onclick = () => activateTab(tab);
+  tab.onclick = () => openExample(tab);
   tab.onkeydown = event => {
-    const index = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[event.key];
+    const columns = getComputedStyle(tab.parentElement).gridTemplateColumns.split(' ').length;
+    const index = { ArrowRight: i + 1, ArrowLeft: i - 1, ArrowUp: i - columns, ArrowDown: i + columns,
+      Home: 0, End: tabs.length - 1 }[event.key];
     if (index === undefined) return;
     event.preventDefault();
     const target = tabs[(index + tabs.length) % tabs.length];
-    activateTab(target);
-    target.focus();
+    openExample(target, false);
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:"nearest",behavior:"instant"});
   };
 });
 
@@ -47,8 +77,8 @@ function showPic(id, name, alt) {
 }
 const menuCopy = {
   menu: $('#menu-copy').textContent,
-  premiere: 'В Premiere Pro можно разрезать клип или поставить маркер на линии времени.',
-  codex: 'В Codex можно вставить заготовку запроса для плана или проверки кода. Отправляете его вы.'
+  premiere: 'В Premiere Pro 26 можно поставить маркер, выбрать ракурс или разрезать клип. Изменения требуют подтверждения.',
+  codex: 'В Codex выберите «Промпты» и вставьте запрос на план или проверку кода. Отправляете его вы.'
 };
 selectGroup('[data-menu]', b => {
   showPic('#menu-pic', b.dataset.menu, 'Круговое меню ' + b.textContent);
@@ -71,7 +101,7 @@ let appIndex = 0;
 function step(delta) {
   appIndex = (appIndex + delta + apps.length) % apps.length;
   const [file, name] = apps[appIndex];
-  showPic('#app-pic', file, 'В центре карусели — ' + name);
+  showPic('#app-pic', file, 'В карусели выбрано приложение ' + name);
   $('#current-app').textContent = name;
 }
 $('#next').onclick = () => step(1);
@@ -82,6 +112,27 @@ selectGroup('[data-voice]', b => {
 selectGroup('[data-mode]', b => {
   for (const id of ['ble','usb']) document.getElementById(id).hidden = b.dataset.mode !== id;
 });
+
+const examplesByApp = {
+  spoken: {
+    chrome: ['Найти на странице', '⌘F'],
+    finder: ['Поиск файлов', '⌘F'],
+    blender: ['Поиск инструментов', 'F3']
+  },
+  custom: {
+    premiere: ['Поставить маркер', 'M'],
+    blender: ['Выделенное в кадр', 'Num .'],
+    finder: ['Быстрый просмотр', 'Пробел']
+  }
+};
+for (const [mode, choices] of Object.entries(examplesByApp)) {
+  selectGroup('[data-' + mode + ']', button => {
+    const [label, shortcut] = choices[button.dataset[mode]];
+    $('#' + mode + '-result').textContent = label;
+    $('#' + mode + '-keys').textContent = shortcut;
+  });
+}
+followFragment();
 
 const film = $('#film');
 const video = $('video');

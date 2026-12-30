@@ -16,10 +16,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="referrer" content="no-referrer">
   <title>MX ORBIT — жесты и диктовка для MX Master на Mac</title>
-  <meta name="description" content="Зажмите кнопку под большим пальцем для меню или колесо для диктовки. MX ORBIT работает на Mac с Apple Silicon.">
+  <meta name="description" content="Настройте 12 жестов на одной кнопке MX Master. Переключайте приложения колесом, диктуйте без интернета и запускайте голосовые команды на Mac.">
   <link rel="icon" type="image/png" href="media/icon.png">
-  <link rel="stylesheet" href="orbit.css">
-  <script defer src="orbit.js"></script>
+  <link rel="stylesheet" href="orbit.css?v=2">
+  <script defer src="orbit.js?v=2"></script>
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -32,6 +32,9 @@
   <symbol id="gesture" viewBox="0 0 24 24"><path d="M4 20 20 4M8 4h12v12M4 12V6a2 2 0 0 1 2-2M12 20h6a2 2 0 0 0 2-2"/></symbol>
   <symbol id="stack" viewBox="0 0 24 24"><rect x="3" y="7" width="14" height="13" rx="3"/><path d="M8 4h10a3 3 0 0 1 3 3v8"/></symbol>
   <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="wave" viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-15v18m4-13v8m4-11v14m4-9v4"/></symbol>
+  <symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></symbol>
+  <symbol id="more" viewBox="0 0 24 24"><path d="M8 5l7 7-7 7"/></symbol>
   <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="3"/><path d="M5 16a2 2 0 0 1-2-2V6a3 3 0 0 1 3-3h8a2 2 0 0 1 2 2"/></symbol>
 </svg>
 <a class="skip" href="#about">К описанию</a>
@@ -65,12 +68,49 @@
   </section>
   <section class="feature" id="about" aria-label="Возможности">
     <div class="wrap">
-      <div class="switch" role="tablist" aria-label="Что умеет MX ORBIT">
-        <button role="tab" id="tab0" aria-selected="true" aria-controls="panel0"><svg aria-hidden="true"><use href="#dial"/></svg>Меню</button>
-        <button role="tab" id="tab1" tabindex="-1" aria-selected="false" aria-controls="panel1"><svg aria-hidden="true"><use href="#gesture"/></svg>Жесты</button>
-        <button role="tab" id="tab2" tabindex="-1" aria-selected="false" aria-controls="panel2"><svg aria-hidden="true"><use href="#stack"/></svg>Колесо</button>
-        <button role="tab" id="tab3" tabindex="-1" aria-selected="false" aria-controls="panel3"><svg aria-hidden="true"><use href="#mic"/></svg>Диктовка</button>
+      <div class="overview-title">
+        <h2>Что умеет MX ORBIT</h2>
+        <p>Выберите функцию, чтобы посмотреть пример.</p>
       </div>
+      <div class="feature-list" role="tablist" aria-label="Возможности MX ORBIT">
+        <button role="tab" id="tab0" data-feature="menu" aria-selected="true" tabindex="0" aria-controls="panel0" aria-labelledby="label0" aria-describedby="desc0">
+          <svg aria-hidden="true"><use href="#dial"/></svg>
+          <span id="label0">Круговое меню</span>
+          <svg class="chevron" aria-hidden="true"><use href="#more"/></svg>
+          <span id="desc0">Откройте меню у курсора, чтобы вернуть вкладку в Chrome или разрезать клип в Premiere Pro.</span>
+        </button>
+        <button role="tab" id="tab1" data-feature="gestures" aria-selected="false" tabindex="-1" aria-controls="panel1" aria-labelledby="label1" aria-describedby="desc1">
+          <svg aria-hidden="true"><use href="#gesture"/></svg>
+          <span id="label1">12 жестов на одной кнопке</span>
+          <svg class="chevron" aria-hidden="true"><use href="#more"/></svg>
+          <span id="desc1">Меняйте громкость, переходите между окнами и рабочими столами движением мыши.</span>
+        </button>
+        <button role="tab" id="tab2" data-feature="wheel" aria-selected="false" tabindex="-1" aria-controls="panel2" aria-labelledby="label2" aria-describedby="desc2">
+          <svg aria-hidden="true"><use href="#stack"/></svg>
+          <span id="label2">Переключение колесом</span>
+          <svg class="chevron" aria-hidden="true"><use href="#more"/></svg>
+          <span id="desc2">Переключайте приложения главным колесом, а вкладки в Chrome — боковым.</span>
+        </button>
+        <button role="tab" id="tab3" data-feature="dictation" aria-selected="false" tabindex="-1" aria-controls="panel3" aria-labelledby="label3" aria-describedby="desc3">
+          <svg aria-hidden="true"><use href="#mic"/></svg>
+          <span id="label3">Диктовка без интернета</span>
+          <svg class="chevron" aria-hidden="true"><use href="#more"/></svg>
+          <span id="desc3">Надиктуйте текст на русском или английском. Поправьте черновик перед вставкой.</span>
+        </button>
+        <button role="tab" id="tab4" data-feature="commands" aria-selected="false" tabindex="-1" aria-controls="panel4" aria-labelledby="label4" aria-describedby="desc4">
+          <svg aria-hidden="true"><use href="#wave"/></svg>
+          <span id="label4">Голосовые команды</span>
+          <svg class="chevron" aria-hidden="true"><use href="#more"/></svg>
+          <span id="desc4">Скажите «Открой загрузки», а в Premiere Pro — «Поставь маркер». Подтвердите действие.</span>
+        </button>
+        <button role="tab" id="tab5" data-feature="custom" aria-selected="false" tabindex="-1" aria-controls="panel5" aria-labelledby="label5" aria-describedby="desc5">
+          <svg aria-hidden="true"><use href="#tune"/></svg>
+          <span id="label5">Свои действия</span>
+          <svg class="chevron" aria-hidden="true"><use href="#more"/></svg>
+          <span id="desc5">Назначьте на жест или сектор меню папку проекта, ссылку или быструю команду Apple.</span>
+        </button>
+      </div>
+      <div class="examples" id="examples">
       <article class="scene" id="panel0" role="tabpanel" aria-labelledby="tab0">
         <div class="visual dial-stage">
           <img id="menu-pic" class="dial-pic" src="media/menu.png" alt="Круговое меню Chrome с восемью секторами">
@@ -79,9 +119,9 @@
           </div>
         </div>
         <div class="info">
-          <h2>Своё меню для<br>каждой программы</h2>
-          <p>Зажмите кнопку под большим пальцем и не двигайте мышь. Через треть секунды вокруг курсора появится меню. Наведите курсор на команду и отпустите кнопку.</p>
-          <p id="menu-copy" aria-live="polite">В Chrome можно вернуть закрытую вкладку или перейти к следующей.</p>
+          <h2>Меню под<br>курсором</h2>
+          <p>Зажмите кнопку под большим пальцем и не двигайте мышь треть секунды. Наведите курсор на нужный сектор и отпустите кнопку.</p>
+          <p id="menu-copy" aria-live="polite">В Chrome верхний сектор вернёт закрытую вкладку. Выберите Premiere Pro или Codex и посмотрите, как изменится меню.</p>
           <a class="chapter" href="media/demo.mp4#t=8" data-film="8"><svg aria-hidden="true"><use href="#play"/></svg>Меню в работе <span>0:08</span></a>
         </div>
       </article>
@@ -94,9 +134,9 @@
           </div>
           <span class="hint">Выберите направление</span>
         </div>
-        <div class="info"><h2>Одна кнопка,<br>12 жестов</h2>
-          <p>Короткий клик включает музыку или ставит её на паузу. Чтобы прибавить громкость, зажмите кнопку и сразу ведите мышь вверх. Чтобы убавить, ведите вниз.</p>
-          <p>Для каждой программы можно настроить восемь направлений, клик, удержание и прокрутку в обе стороны.</p>
+        <div class="info"><h2>Клик, движение<br>или удержание</h2>
+          <p>Короткий клик включает музыку или ставит её на паузу. Чтобы изменить громкость, зажмите кнопку и сразу ведите мышь вверх или вниз.</p>
+          <p>В Chrome движение вправо возвращает на предыдущую страницу, влево ведёт вперёд. Вне браузера те же жесты переключают окна.</p>
           <a class="chapter" href="media/demo.mp4#t=6" data-film="6"><svg aria-hidden="true"><use href="#play"/></svg>Кнопка для жестов <span>0:06</span></a>
         </div>
       </article>
@@ -110,8 +150,8 @@
           </div>
         </div>
         <div class="info"><h2>Переключайтесь<br>колесом</h2>
-          <p>Зажмите кнопку под большим пальцем и прокрутите основное колесо. Когда в карусели появится нужное приложение, отпустите кнопку.</p>
-          <p>Боковое колесо можно настроить на переключение вкладок в Chrome.</p>
+          <p>Зажмите кнопку под большим пальцем и прокрутите основное колесо. Отпустите кнопку, когда выделится нужное приложение. Для отмены нажмите Esc.</p>
+          <p>Без удержания кнопки главное колесо прокручивает страницу как обычно. Переключение вкладок в Chrome настраивается отдельно.</p>
           <a class="chapter" href="media/demo.mp4#t=13.1" data-film="13.1"><svg aria-hidden="true"><use href="#play"/></svg>Карусель приложений <span>0:13</span></a>
         </div>
       </article>
@@ -123,11 +163,54 @@
           </div>
         </div>
         <div class="info"><h2>Зажмите колесо<br>и говорите</h2>
-          <p>Во вкладке «Голос» выберите «Нажатие колеса». Поставьте курсор в поле ввода. Зажмите колесо, дождитесь «Слушаю» и продиктуйте фразу. Отпустите, чтобы проверить текст перед вставкой.</p>
-          <p>TinyASR распознаёт речь на Mac без интернета. Сообщение отправляете вы.</p>
+          <p>По умолчанию диктовка запускается из меню. Чтобы говорить, удерживая колесо, выберите «Голос» → «Нажатие колеса». Это заменит средний клик.</p>
+          <p>Поставьте курсор в поле ввода, зажмите колесо и дождитесь «Слушаю». Отпустите его, чтобы проверить текст. TinyASR работает на Mac. Сообщение отправляете вы.</p>
           <a class="chapter" href="media/demo.mp4#t=19.24" data-film="19.24"><svg aria-hidden="true"><use href="#play"/></svg>Посмотреть диктовку <span>0:19</span></a>
         </div>
       </article>
+      <article hidden class="scene" id="panel4" role="tabpanel" aria-labelledby="tab4">
+        <div class="visual scenario">
+          <div class="specimen">
+            <div class="trigger"><svg aria-hidden="true"><use href="#wave"/></svg> «Поиск»</div>
+            <div class="result" aria-live="polite" aria-atomic="true">
+              <strong id="spoken-result">Найти на странице</strong><kbd id="spoken-keys">⌘F</kbd>
+            </div>
+          </div>
+          <div class="choices" role="group" aria-label="Программа для голосовой команды «Поиск»">
+            <button data-spoken="chrome" aria-pressed="true">Chrome</button><button data-spoken="finder" aria-pressed="false">Finder</button><button data-spoken="blender" aria-pressed="false">Blender</button>
+          </div>
+        </div>
+        <div class="info">
+          <h2>Одно слово,<br>три разных поиска</h2>
+          <p>Выберите программу в примере. В Chrome слово «Поиск» запустит поиск по странице, в Finder — по файлам, а в Blender — по инструментам.</p>
+          <p>На Mac в меню «Команды» выберите звуковую волну. Произнесите фразу, остановите запись и нажмите «Выполнить». В режиме диктовки эта фраза останется текстом.</p>
+          <p class="fine">Сайт показывает пример и не включает микрофон.</p>
+        </div>
+      </article>
+      <article hidden class="scene" id="panel5" role="tabpanel" aria-labelledby="tab5">
+        <div class="visual scenario">
+          <div class="specimen">
+            <div class="trigger"><svg aria-hidden="true"><use href="#gesture"/></svg> Вверх и вправо</div>
+            <div class="result" aria-live="polite" aria-atomic="true">
+              <strong id="custom-result">Поставить маркер</strong><kbd id="custom-keys">M</kbd>
+            </div>
+          </div>
+          <div class="choices" role="group" aria-label="Пример настройки жеста по диагонали">
+            <button data-custom="premiere" aria-pressed="true">Premiere Pro</button><button data-custom="blender" aria-pressed="false">Blender</button><button data-custom="finder" aria-pressed="false">Finder</button>
+          </div>
+        </div>
+        <div class="info">
+          <h2>Свой жест для<br>каждой программы</h2>
+          <p>Например, движение вверх и вправо можно назначить на маркер в Premiere Pro, показ выделенного объекта в Blender или быстрый просмотр файла в Finder.</p>
+          <p>Во вкладке «Жесты» выберите программу, нажмите на жест и задайте действие. Остальные 11 назначений продолжат работать по общим настройкам.</p>
+          <p class="fine">Показан пример настройки. По умолчанию этот жест переключает рабочий стол вправо.</p>
+        </div>
+      </article>
+      </div>
+      <div class="browse-examples">
+        <a href="#about"><svg aria-hidden="true"><use href="#more"/></svg>Все возможности</a>
+        <button id="next-example" type="button"><span>12 жестов на одной кнопке</span><svg aria-hidden="true"><use href="#more"/></svg></button>
+      </div>
     </div>
   </section>
 
@@ -160,8 +243,12 @@
     <h2>Вопросы</h2>
     <div>
       <details><summary>Какие мыши поддерживаются?</summary><p>MX ORBIT распознаёт MX Master первого поколения, 2S, 3, 3S и 4, включая известные варианты для Mac и Business. При подключении по Bluetooth приложение проверяет доступность жестовой кнопки. На MX Master 4 используйте физическую кнопку. Панель Actions Ring сохраняет своё назначение. Если она недоступна, можно выключить автоподключение по Bluetooth и назначить дополнительную кнопку.</p><p>В предыдущих версиях прямое управление проверяли на реальной MX Master 3S. Для версии 0.16.0 смоделировали обмен с десятью вариантами устройств. Проверка на каждой реальной модели ещё впереди.</p></details>
+      <details><summary>Для каких программ есть готовые меню?</summary><p>Для Chrome, Finder, Codex, Blender и Premiere Pro 26 есть отдельные наборы действий. Для остальных программ открывается общее меню. Все шесть меню можно менять в редакторе.</p><p>Жесты настраиваются отдельно. Можно добавить свою программу и переопределить даже один жест. Если вы меняли горячие клавиши в программе, проверьте, совпадают ли они с настройками MX ORBIT.</p></details>
+      <details><summary>Как найти команду, если не помню сочетание клавиш?</summary><p>Откройте «Команды» → «Загрузить меню». Введите часть названия. MX ORBIT покажет доступные пункты меню активной программы и их сочетания клавиш, если они назначены. Для загрузки нужен «Универсальный доступ», а для запуска команды — ваше подтверждение.</p></details>
+      <details><summary>Что можно назначить на кнопку или жест?</summary><p>Запуск программы, открытие папки, файла или ссылки, сочетание клавиш, управление звуком, быструю команду Apple или голосовой режим. В Codex можно вставлять заготовки запросов для плана и проверки кода. Запрос отправляете вы.</p><p>Чтобы держать документы и сайты под рукой, добавьте до восьми файлов, папок или ссылок в «Избранное».</p></details>
+      <details><summary>Какие языки поддерживает диктовка?</summary><p>Русский и английский. В режиме «Авто» приложение определяет язык в начале записи. Одна запись длится до минуты и распознаётся на одном языке. Для смены языка начните новую запись.</p><p>По умолчанию перед вставкой открывается черновик. Можно включить «Вставлять сразу». Клавиша Esc отменяет диктовку.</p></details>
       <details><summary>Что происходит с записью экрана и звуком?</summary><p>Для эффекта стекла при вызове меню или карусели приложение берёт один кадр области под панелью. Кадр хранится в памяти до закрытия. Без этого разрешения работает системное стекло.</p><p>Микрофон включается по вашему действию. Распознавание идёт на Mac. Приложение не сохраняет аудиозаписи и историю диктовки.</p></details>
-      <details><summary>Как запустить голосовую команду?</summary><p>В круговом меню наведите курсор на «Команды» и ведите его дальше, к значку звуковой волны. Скажите команду, остановите запись и проверьте действие. Чтобы его подтвердить, нажмите «Выполнить».</p><p>Значок микрофона рядом запускает диктовку. В этом режиме фраза «Открой загрузки» останется текстом.</p></details>
+      <details><summary>Как запустить голосовую команду?</summary><p>В круговом меню наведите курсор на «Команды» и ведите его дальше, к значку звуковой волны. Скажите команду, остановите запись и проверьте действие. Чтобы его подтвердить, нажмите «Выполнить». Для каждой программы можно менять фразы и отключать команды.</p><p>Значок микрофона рядом запускает диктовку. В этом режиме фраза «Открой загрузки» останется текстом.</p></details>
       <details><summary>Как вставлять текст в Codex и Chrome?</summary><p>В разделе «Голос» включите «⌘V в Codex и Chrome». Поставьте курсор в поле и начните диктовку. Перед вставкой приложение проверяет окно, поле и позицию курсора.</p><p>Этот способ заменяет содержимое буфера обмена. Через четыре секунды MX ORBIT удалит временную копию, если буфер не менялся. Прежнее содержимое не восстановится. Кнопка «Скопировать» оставляет текст в буфере.</p></details>
       <details><summary>Можно ли вернуть обычный средний клик?</summary><p>В разделе «Голос» выберите «Только из меню». Проверьте, чтобы нажатие колеса было свободно и в настройках кнопки меню. При совпадении назначений меню имеет приоритет. Системные назначения действуют на всех мышах.</p></details>
       <details><summary>Как проверить жесты без запуска команд?</summary><p>Откройте «Жесты» → «Проверить» и оставьте окно MX ORBIT активным. Приложение покажет, какой жест распознало. Чтобы вернуться к работе, нажмите «Готово».</p></details>
