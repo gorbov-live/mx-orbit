@@ -9,16 +9,16 @@
   <meta property="og:url" content="https://gorbov-live.github.io/mx-orbit/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:title" content="MX ORBIT для Mac">
+  <meta property="og:title" content="MX ORBIT для Mac и Windows">
   <meta property="og:description" content="Круговое меню, жесты и локальная диктовка для Logitech MX Master.">
   <meta property="og:image" content="https://gorbov-live.github.io/mx-orbit/media/cover.jpg">
   <meta property="og:image:alt" content="MX ORBIT и металлическое колесо MX Master">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="referrer" content="no-referrer">
-  <title>MX ORBIT — жесты и диктовка для MX Master на Mac</title>
-  <meta name="description" content="Настройте 12 жестов на одной кнопке MX Master. Переключайте приложения колесом, диктуйте без интернета и запускайте голосовые команды на Mac.">
+  <title>MX ORBIT — жесты и диктовка для MX Master на Mac и Windows</title>
+  <meta name="description" content="Открывайте меню у курсора, переключайте приложения колесом и диктуйте без интернета. Скачайте MX ORBIT для Mac или тестовую версию для Windows x64.">
   <link rel="icon" type="image/png" href="media/icon.png">
-  <link rel="stylesheet" href="orbit.css?v=2">
+  <link rel="stylesheet" href="orbit.css?v=3">
   <script defer src="orbit.js?v=2"></script>
 </head>
 <body>
@@ -57,12 +57,18 @@
     <div class="wrap hero-inner">
       <div class="hero-copy">
         <h1 id="heading">MX ORBIT</h1>
-        <p>Круговое меню, жесты и диктовка<br class="wide"> для Logitech MX Master на Mac.</p>
+        <p>Круговое меню, жесты и диктовка<br class="wide"> для Logitech MX Master.</p>
         <div class="actions">
-          <a class="primary" href="https://github.com/gorbov-live/mx-orbit/releases/download/v0.16.0/MX-ORBIT-arm64.dmg" download><svg aria-hidden="true"><use href="#download"/></svg>Скачать DMG</a>
-          <a class="watch" href="media/demo.mp4" data-film="0"><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>Смотреть<span class="time">0:48</span></a>
+          <div>
+            <a class="primary" href="https://github.com/gorbov-live/mx-orbit/releases/download/v0.16.0/MX-ORBIT-arm64.dmg" download aria-label="Скачать для Mac, DMG, версия 0.16.0"><svg aria-hidden="true"><use href="#download"/></svg><span><span class="long-label">Скачать для </span>Mac</span></a>
+            <div class="requirements">macOS 26+ <i></i> Apple Silicon</div>
+          </div>
+          <div>
+            <a class="primary windows" href="https://github.com/gorbov-live/mx-orbit/releases/download/windows-v0.1.0-alpha.2/MX-ORBIT-Windows-x64-0.1.0-alpha.2.zip" download aria-label="Скачать для Windows x64, тестовая версия Alpha 2, ZIP"><svg aria-hidden="true"><use href="#download"/></svg><span><span class="long-label">Скачать для </span>Windows</span></a>
+            <a class="requirements alpha" href="#windows" aria-label="Установка тестовой версии для Windows x64">Alpha 2 <i></i> Windows x64 <svg aria-hidden="true"><use href="#more"/></svg></a>
+          </div>
         </div>
-        <div class="requirements">Версия 0.16.0 <i></i> Apple Silicon <i></i> macOS 26+</div>
+        <a class="watch" href="media/demo.mp4" data-film="0"><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>Смотреть ролик<span class="time">0:48</span></a>
       </div>
     </div>
   </section>
@@ -70,7 +76,7 @@
     <div class="wrap">
       <div class="overview-title">
         <h2>Что умеет MX ORBIT</h2>
-        <p>Выберите функцию, чтобы посмотреть пример.</p>
+        <p>Выберите функцию, чтобы увидеть пример на Mac.</p>
       </div>
       <div class="feature-list" role="tablist" aria-label="Возможности MX ORBIT">
         <button role="tab" id="tab0" data-feature="menu" aria-selected="true" tabindex="0" aria-controls="panel0" aria-labelledby="label0" aria-describedby="desc0">
@@ -215,7 +221,7 @@
   </section>
 
   <section class="install" id="install">
-    <div class="wrap split">
+    <div class="wrap split" id="mac">
       <div class="install-title">
         <img src="media/icon.png" alt="" width="90" height="90" loading="lazy">
         <h2>Установка на Mac</h2>
@@ -238,9 +244,25 @@
         <a class="manual" href="https://github.com/gorbov-live/mx-orbit/releases/download/v0.16.0/MX-ORBIT-Install.pdf" target="_blank" rel="noopener">Памятка по установке <span>PDF</span><svg aria-hidden="true"><use href="#open"/></svg></a>
       </div>
     </div>
+    <div class="wrap split" id="windows">
+      <div class="install-title">
+        <h2>Установка на Windows</h2>
+        <p>Windows 10 22H2 или Windows 11<br>x64 · Тестовая версия Alpha 2</p>
+        <a class="primary" href="https://github.com/gorbov-live/mx-orbit/releases/download/windows-v0.1.0-alpha.2/MX-ORBIT-Windows-x64-0.1.0-alpha.2.zip" download aria-label="Скачать ZIP для Windows x64, Alpha 2"><svg aria-hidden="true"><use href="#download"/></svg>Скачать ZIP</a>
+        <div class="version">0.1.0-alpha.2 <i></i> 40,5 МБ <i></i> <a href="https://github.com/gorbov-live/mx-orbit/releases/download/windows-v0.1.0-alpha.2/MX-ORBIT-Windows-x64-0.1.0-alpha.2.zip.sha256" download>SHA-256</a></div>
+      </div>
+      <div>
+        <ol class="steps">
+          <li><h3>Распакуйте ZIP целиком</h3><p>Оставьте папку Models рядом с MX ORBIT.exe и запустите программу без прав администратора. У сборки пока нет цифровой подписи. Тесты прошли под Wine на Mac. На ПК с Windows и реальной мышью сборку ещё не проверяли.</p></li>
+          <li><h3>Выберите кнопку в разделе «Управление»</h3><p>Для одной MX Master по Bluetooth выберите «Кнопка жестов» → «Под большим пальцем». Если кнопку занимает Logi Options+ или мышь подключена через Bolt либо Unifying, выберите боковую кнопку.</p><p>По умолчанию кнопка «Назад» и нажатие колеса меняют свои действия на всех мышах. Чтобы сохранить обычное нажатие, выберите «Не назначена».</p></li>
+          <li><h3>Проверьте жесты</h3><p>Нажмите «Включить», затем «Жесты» → «Проверить жесты». В этом режиме команды не выполняются. Чтобы открыть меню с клавиатуры, нажмите Ctrl + Alt + O.</p></li>
+        </ol>
+        <a class="manual" href="https://github.com/gorbov-live/mx-orbit/releases/tag/windows-v0.1.0-alpha.2">Что входит в Alpha 2<svg aria-hidden="true"><use href="#open"/></svg></a>
+      </div>
+    </div>
   </section>
   <section id="faq" class="wrap split faq">
-    <h2>Вопросы</h2>
+    <h2>Вопросы о версии для Mac</h2>
     <div>
       <details><summary>Какие мыши поддерживаются?</summary><p>MX ORBIT распознаёт MX Master первого поколения, 2S, 3, 3S и 4, включая известные варианты для Mac и Business. При подключении по Bluetooth приложение проверяет доступность жестовой кнопки. На MX Master 4 используйте физическую кнопку. Панель Actions Ring сохраняет своё назначение. Если она недоступна, можно выключить автоподключение по Bluetooth и назначить дополнительную кнопку.</p><p>В предыдущих версиях прямое управление проверяли на реальной MX Master 3S. Для версии 0.16.0 смоделировали обмен с десятью вариантами устройств. Проверка на каждой реальной модели ещё впереди.</p></details>
       <details><summary>Для каких программ есть готовые меню?</summary><p>Для Chrome, Finder, Codex, Blender и Premiere Pro 26 есть отдельные наборы действий. Для остальных программ открывается общее меню. Все шесть меню можно менять в редакторе.</p><p>Жесты настраиваются отдельно. Можно добавить свою программу и переопределить даже один жест. Если вы меняли горячие клавиши в программе, проверьте, совпадают ли они с настройками MX ORBIT.</p></details>
@@ -259,7 +281,7 @@
 </main>
 <footer class="wrap">
   <div class="bottom"><a class="brand" href="#top"><img src="media/icon.png" width="38" height="38" alt="">MX ORBIT</a><a href="https://github.com/gorbov-live/mx-orbit#readme">GitHub</a><a href="https://github.com/gorbov-live/mx-orbit/issues">Сообщить об ошибке</a><a href="https://github.com/gorbov-live/mx-orbit/releases/tag/v0.16.0">О версии 0.16.0</a><a href="media/demo.mp4" data-film="0">Смотреть ролик</a></div>
-  <p>Независимое приложение для macOS. MX ORBIT не связано с Logitech или Telegram. Названия продуктов принадлежат их владельцам.</p>
+  <p>Независимое приложение для macOS и Windows. MX ORBIT не связано с Logitech или Telegram. Названия продуктов принадлежат их владельцам.</p>
 </footer>
 <dialog id="film" aria-labelledby="film-title">
   <div class="film-head"><h2 id="film-title">MX ORBIT в работе</h2><button class="dismiss" aria-label="Закрыть видео" autofocus><svg aria-hidden="true"><use href="#cross"/></svg></button></div>

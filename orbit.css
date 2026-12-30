@@ -43,16 +43,23 @@ nav { height: 90px; justify-content: space-between; font-weight: 500; font-size:
 .hero-copy { pointer-events: auto }
 h1 { display: inline-block; font: 700 clamp(80px,8.35vw,119px)/1.07 var(--display); letter-spacing: -.043em; word-spacing: .014em; margin-left: -.047em; padding-right: .06em; background: linear-gradient(165deg,#fff 6%,#eeeef1 48%,#acadb3 96%); -webkit-background-clip: text; background-clip: text; color: transparent }
 .hero-copy p { margin: 17px 0 35px; font: 420 clamp(22px,2.06vw,29px)/1.27 var(--display); letter-spacing: -.017em; color: #d2d3d7 }
-.actions { gap: 30px }
+.actions { gap: 14px; align-items: flex-start }
+.actions .primary { width: 100%; justify-content: center; white-space: nowrap }
 .primary,.watch,.chapter { font-size: 17px; font-weight: 560; letter-spacing: -.015em; gap: 10px; min-height: 54px }
 .primary { display: inline-flex; background: var(--fg); color: #16171a; padding-inline: 25px; border-radius: 99px }
 .primary:hover { background: #e3e3e8; transform: translateY(-2px) }
 .primary:active,.bubble:active { transform: scale(.97) }
+.windows { color: var(--fg); background: #222327; box-shadow: inset 0 0 0 1px #ffffff38 }
+.windows:hover { background: #34353a }
+.watch { width: fit-content; margin-top: 14px }
 .play { display: grid; place-items: center; border: 1.6px solid currentColor; width: 28px; height: 28px; border-radius: 50% }
 .play svg { width: 16px; height: 16px; margin-left: 1px }
 .time,.chapter span { margin-left: -3px; font-size: 14px; color: #a6a7af; font-weight: 430; font-variant-numeric: tabular-nums }
 .watch:hover,.chapter:hover { color: var(--copper) }
-.requirements,.version { margin-top: 20px; gap: 11px; font-size: 14px; color: #a5a7af }
+.requirements { justify-content: center; min-height: 36px; margin-top: 3px; gap: 7px; color: var(--muted); font-size: 13px }
+.alpha { color: var(--copper) }
+.alpha svg { width: 13px; height: 13px; margin-left: -4px; transform: rotate(90deg) }
+.alpha:hover { color: white }
 i { width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: .8 }
 .voice-callout { z-index: 1; position: absolute; top: 58%; left: 53%; transform: translateX(-50%); display: grid; justify-items: center; border-radius: 24px }
 .locator { width: 1px; height: clamp(66px,7vw,107px); background: linear-gradient(#fffefa,#ffffff66); filter: drop-shadow(0 1px 5px #000) }
@@ -104,11 +111,12 @@ h2 { font: 640 clamp(36px,3.54vw,55px)/1.04 var(--display); letter-spacing: -.03
 .split { display: grid; grid-template-columns: 39% minmax(0,1fr); gap: 7% }
 .install,.faq { padding: clamp(70px,8vw,126px) 0 }
 .install { color: #141518; background: #f3f3f5 }
+#windows { border-top: 1px solid #d5d6da; margin-top: clamp(48px,6vw,88px); padding-top: clamp(48px,6vw,88px) }
 .install-title img { margin: -5px 0 23px -10px }
 .install-title p { margin: 20px 0 32px; color: #555860 }
 .install-title .primary { color: white; background: #131416 }
 .install-title .primary:hover { background: #303237 }
-.version { color: #60636a; font-variant-numeric: tabular-nums }
+.version { margin-top: 20px; gap: 10px; font-size: 14px; color: #60636a; font-variant-numeric: tabular-nums; flex-wrap: wrap }
 .version a,.security a,dialog p a { text-decoration: underline; text-underline-offset: 3px }
 .steps { list-style: none; padding: 0; counter-reset: step }
 .steps li { counter-increment: step; position: relative; padding-left: 52px }
@@ -165,7 +173,7 @@ dialog p { color: #adafb6; text-align: center; padding: 0 16px 18px; font-size: 
   .info { padding: 48px 30px 48px 12px }
   .info h2 { margin-bottom: 18px }
   .split { grid-template-columns: 34% minmax(0,1fr); gap: 6% }
-  .actions { gap: 23px }
+  .actions { gap: 10px }
   .primary { padding-inline: 21px }
   .primary,.watch { font-size: 16px; min-height: 50px }
   .choices button { padding: 0 13px }
@@ -176,6 +184,7 @@ dialog p { color: #adafb6; text-align: center; padding: 0 16px 18px; font-size: 
   .hero-inner { min-height: 525px }
   h1 { font-size: 8.8vw }
   .hero-copy p { font-size: 20px }
+  .actions .primary { padding-inline: 16px; font-size: 15px; gap: 7px }
   .links { gap: 20px }
   .time { display: none }
   .scene { grid-template-columns: 49% 1fr }
@@ -193,14 +202,14 @@ dialog p { color: #adafb6; text-align: center; padding: 0 16px 18px; font-size: 
   .hero-inner { min-height: 0; justify-content: center; padding: 107px 0 min(78vw,440px); text-align: center }
   h1 { font-size: min(16vw,90px) }
   .hero-copy p { font-size: clamp(17px,4.7vw,23px); margin: 12px 0 23px; line-height: 1.32 }
-  .actions,.requirements { justify-content: center }
-  .actions { gap: clamp(15px,4.5vw,25px) }
+  .actions { justify-content: center; gap: 12px }
+  .watch { margin: 4px auto 0 }
   .primary,.watch { font-size: 15px; min-height: 47px; gap: 7px }
   .primary { padding-inline: 18px }
   .primary svg { width: 17px }
   .play { width: 24px; height: 24px }
   .play svg { width: 14px }
-  .requirements { margin-top: 14px; font-size: 12px; gap: 8px }
+  .requirements { font-size: 12px; gap: 6px }
   .macro { left: 50%; width: min(127vw,735px); top: auto; bottom: min(39vw,220px); transform: translate(-50%,47%) }
   .wheel { mask-image: radial-gradient(ellipse 52% 43% at 50% 53%,black 45%,transparent 100%) }
   .macro::after { top: 0; bottom: calc(47% - min(39vw,220px)); background: linear-gradient(0deg,var(--bg),transparent min(22vw,140px),transparent min(47vw,260px),var(--bg) min(80vw,460px)) }
@@ -237,12 +246,18 @@ dialog p { color: #adafb6; text-align: center; padding: 0 16px 18px; font-size: 
   .film-head h2 { font-size: 19px }
 }
 @media(max-width:490px) {
+  .long-label { display: none }
+  .actions > div { flex: 1; max-width: 180px }
+  .hero-copy { width: 100% }
 
   .motion { gap: 5px }
   .motion button { width: 52px; height: 52px }
   .hint { bottom: 22px }
 }
 @media(max-width:374px) {
+  .actions { gap: 8px }
+  .requirements { font-size: 11px; gap: 4px; letter-spacing: -.02em }
+  .alpha svg { display: none }
   .time { display: none }
   .transport button,.film-nav button { padding-inline: 7px; font-size: 12px }
   .choices button { font-size: 13px; padding-inline: 10px }

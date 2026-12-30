@@ -1,4 +1,10 @@
-# Сторонние компоненты MX ORBIT 0.16.0
+# Сторонние компоненты MX ORBIT
+
+## Windows 0.1.0 Alpha 2
+
+В ZIP рядом с программой находятся папки `Licenses` и `Models`. В них включены лицензии и уведомления для TinyASR, TinyLID, моделей TelegramMessenger и Silero VAD, примеров Glide, библиотек Rust, LLVM, MinGW-w64 и Winpthreads.
+
+## macOS 0.16.0
 
 MX ORBIT распространяется в виде готового приложения. Эта страница перечисляет условия для сторонних компонентов. Внутри MX ORBIT.app их тексты находятся в папке `Contents/Resources`.
 

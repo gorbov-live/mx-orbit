@@ -1,14 +1,28 @@
-[![MX ORBIT. Меню, жесты и диктовка для Logitech MX Master на Mac. Смотреть ролик, 48 секунд](media/cover.jpg)](https://gorbov-live.github.io/mx-orbit/#video)
+[![MX ORBIT. Меню, жесты и диктовка для Logitech MX Master. Смотреть ролик о версии для Mac, 48 секунд](media/cover.jpg)](https://gorbov-live.github.io/mx-orbit/#video)
 
 <p align="center">
-  <a href="https://github.com/gorbov-live/mx-orbit/releases/download/v0.16.0/MX-ORBIT-arm64.dmg"><img src="media/download.svg" width="216" height="48" alt="Скачать DMG"></a><br>
-  <strong>0.16.0</strong> · 45,2 МБ · macOS 26+ · Apple Silicon<br>
-  <a href="https://gorbov-live.github.io/mx-orbit/">Сайт</a> · <a href="https://gorbov-live.github.io/mx-orbit/#video">Ролик · 0:48</a> · <a href="https://github.com/gorbov-live/mx-orbit/releases/tag/v0.16.0">Что нового</a> · <a href="https://github.com/gorbov-live/mx-orbit/releases/download/v0.16.0/MX-ORBIT-Install.pdf">Памятка (PDF)</a>
+  <a href="https://github.com/gorbov-live/mx-orbit/releases/download/v0.16.0/MX-ORBIT-arm64.dmg"><img src="media/download.svg" width="216" height="48" alt="Скачать для Mac, DMG"></a>
+  <a href="https://github.com/gorbov-live/mx-orbit/releases/download/windows-v0.1.0-alpha.2/MX-ORBIT-Windows-x64-0.1.0-alpha.2.zip"><img src="media/windows.svg" width="252" height="48" alt="Скачать для Windows, тестовая версия Alpha 2, ZIP"></a><br>
+  <a href="https://github.com/gorbov-live/mx-orbit/releases/tag/v0.16.0"><strong>Mac 0.16.0</strong></a> · macOS 26+ · Apple Silicon · 45,2 МБ<br>
+  <a href="https://github.com/gorbov-live/mx-orbit/releases/tag/windows-v0.1.0-alpha.2"><strong>Windows Alpha 2</strong></a> · тестовая версия · x64 · 40,5 МБ<br>
+  <a href="https://gorbov-live.github.io/mx-orbit/">Сайт</a> · <a href="https://gorbov-live.github.io/mx-orbit/#video">Ролик · 0:48</a> · <a href="https://gorbov-live.github.io/mx-orbit/#install">Установка на Mac</a> · <a href="https://gorbov-live.github.io/mx-orbit/#windows">Установка на Windows</a>
 </p>
 
-**MX ORBIT** — утилита для Logitech MX Master на Mac. Зажмите кнопку под большим пальцем. В Chrome под курсором появятся команды для вкладок, а в Premiere Pro — для монтажа. Нажатие колеса можно настроить для диктовки без интернета.
+**MX ORBIT** добавляет круговое меню, жесты и локальную диктовку на Logitech MX Master. Зажмите кнопку, чтобы открыть меню у курсора, или прокрутите колесо с зажатой кнопкой, чтобы перейти в другое приложение.
 
-## Что умеет MX ORBIT
+## Windows · тестовая версия Alpha 2
+
+Сборка для **Windows 10 22H2 и Windows 11 x64** прошла тесты под Wine на Mac. На ПК с Windows и физической MX Master её ещё не проверяли. У программы пока нет цифровой подписи.
+
+1. [Скачайте ZIP для Windows](https://github.com/gorbov-live/mx-orbit/releases/download/windows-v0.1.0-alpha.2/MX-ORBIT-Windows-x64-0.1.0-alpha.2.zip), распакуйте целиком и запустите `MX ORBIT.exe` без прав администратора. Оставьте папку `Models` рядом с программой.
+2. Для одной MX Master по Bluetooth выберите **Управление → Кнопка жестов → Под большим пальцем**. Программа не выключает Logi Options+. Если кнопка занята или вы используете Bolt либо Unifying, выберите боковую кнопку.
+3. Нажмите **Включить** и откройте **Жесты → Проверить жесты**. По умолчанию управление заменяет кнопку «Назад» и средний клик на всех мышах. Чтобы сохранить обычное нажатие, выберите «Не назначена».
+
+В Alpha 2 есть восемь направлений жестов, карусель приложений, диктовка и голосовые команды. В Chrome и Codex скопируйте черновик и вставьте его вручную. Преломление фона включается отдельно в разделе **Управление → Liquid Glass**.
+
+[Инструкция и ограничения](https://github.com/gorbov-live/mx-orbit/releases/tag/windows-v0.1.0-alpha.2) · [SHA-256 архива](https://github.com/gorbov-live/mx-orbit/releases/download/windows-v0.1.0-alpha.2/MX-ORBIT-Windows-x64-0.1.0-alpha.2.zip.sha256)
+
+## Что умеет MX ORBIT на Mac
 
 | Возможность | Что можно сделать |
 | --- | --- |
@@ -38,7 +52,7 @@
 
 Если забыли горячую клавишу, откройте **Команды → Загрузить меню** и введите часть названия. MX ORBIT покажет доступные пункты меню активной программы и назначенные сочетания клавиш.
 
-## Установка
+## Установка на Mac
 
 Для установки нужен только файл **MX-ORBIT-arm64.dmg**. Архивы Source code в разделе Releases содержат файлы этой страницы. Исходный код приложения остаётся закрытым.
 
@@ -48,7 +62,7 @@
 
 [Контрольная сумма SHA-256](https://github.com/gorbov-live/mx-orbit/releases/download/v0.16.0/SHA256SUMS) · [Памятка по установке](https://github.com/gorbov-live/mx-orbit/releases/download/v0.16.0/MX-ORBIT-Install.pdf)
 
-## Как подключить мышь
+## Как подключить мышь к Mac
 
 MX ORBIT распознаёт **MX Master, 2S, 3, 3S и 4**. В предыдущих версиях прямое управление проверяли на реальной 3S. В 0.16.0 обмен с разными моделями проверяли на симуляторе. [Подробнее о совместимости](https://github.com/gorbov-live/mx-orbit/releases/tag/v0.16.0)
 
@@ -58,13 +72,15 @@ MX ORBIT распознаёт **MX Master, 2S, 3, 3S и 4**. В предыдущ
 
 ## Приватность
 
-Речь на русском и английском распознаётся на Mac с помощью [TinyASR](https://github.com/dkaraush/tinyasr). Модели входят в установочный образ. Диктовка работает без интернета. MX ORBIT не ведёт историю расшифровок и не сохраняет звук. При вставке через ⌘V в Codex и Chrome текст заменяет содержимое буфера обмена. Через четыре секунды MX ORBIT удалит временную копию, если буфер не менялся. Прежнее содержимое не восстанавливается.
+Обе версии распознают речь на русском и английском прямо на компьютере с помощью [TinyASR](https://github.com/dkaraush/tinyasr). Модели входят в комплект. Диктовка работает без интернета. MX ORBIT не ведёт историю расшифровок и не сохраняет звук.
 
-Доступ к экрану нужен для преломления фона под меню и каруселью. При вызове панели приложение берёт один кадр области под ней и держит его в памяти до закрытия. Без этого разрешения используется системный эффект стекла.
+На Mac при вставке через ⌘V в Codex и Chrome текст заменяет содержимое буфера обмена. Через четыре секунды MX ORBIT удалит временную копию, если буфер не менялся. Прежнее содержимое не восстанавливается.
+
+Для преломления фона при вызове меню или карусели приложение берёт один кадр области под панелью. В него может попасть текст других окон. Кадр хранится только в памяти до закрытия панели. В Windows этот эффект по умолчанию выключен.
 
 ## Обратная связь
 
-Если что-то не работает, [создайте обращение](https://github.com/gorbov-live/mx-orbit/issues/new). Укажите модель мыши, способ подключения, версии macOS и MX ORBIT и шаги, после которых возникает проблема. Не прикладывайте записи голоса, личную переписку и серийные номера.
+Если что-то не работает, [создайте обращение](https://github.com/gorbov-live/mx-orbit/issues/new). Укажите модель мыши, способ подключения, версию Windows или macOS, версию MX ORBIT и шаги, после которых возникает проблема. Не прикладывайте записи голоса, личную переписку и серийные номера.
 
 ## О ролике
 
@@ -74,4 +90,4 @@ MX ORBIT распознаёт **MX Master, 2S, 3, 3S и 4**. В предыдущ
 
 ---
 
-MX ORBIT — независимое приложение для macOS с закрытым исходным кодом. Проект не связан с Logitech или Telegram. Названия продуктов принадлежат их владельцам. [Сторонние компоненты и лицензии](THIRD_PARTY.md).
+MX ORBIT — независимое приложение для macOS и Windows с закрытым исходным кодом. Проект не связан с Logitech или Telegram. Названия продуктов принадлежат их владельцам. [Сторонние компоненты и лицензии](THIRD_PARTY.md).
