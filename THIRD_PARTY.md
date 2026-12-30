@@ -4,7 +4,7 @@
 
 В ZIP рядом с программой находятся папки `Licenses` и `Models`. В них включены лицензии и уведомления для TinyASR, TinyLID, моделей TelegramMessenger и Silero VAD, примеров Glide, библиотек Rust, LLVM, MinGW-w64 и Winpthreads.
 
-## macOS 0.17.0
+## macOS 0.18.1
 
 MX ORBIT распространяется в виде готового приложения. Эта страница перечисляет условия для сторонних компонентов. Внутри MX ORBIT.app их тексты находятся в папке `Contents/Resources`.
 
