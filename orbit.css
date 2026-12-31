@@ -374,7 +374,7 @@ dialog p { color: #adafb6; text-align: center; padding: 0 16px 18px; font-size: 
 .language-note { display:block; font-size:14px; line-height:1.4; color:#c2c6cd; margin:-18px 0 25px; width:fit-content }
 .language-note span { color:var(--copper) }
 .language-note:hover { color:var(--copper) }
-#english { scroll-margin-block: 35px }
+#language { scroll-margin-block: 35px }
 html:lang(en) .hero-copy > p { letter-spacing:-.025em }
 html:lang(en) #voice-pic { width: min(91%, 536px); height:auto; object-fit:contain }
 html:lang(en) .hero .primary { padding-inline: 21px }

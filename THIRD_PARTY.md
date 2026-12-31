@@ -2,11 +2,11 @@
 
 # MX ORBIT third-party notices
 
-## Windows 0.1.0 Alpha 2
+## Windows 0.1.0 Alpha 3
 
 The ZIP includes `Licenses` and `Models` folders alongside the app. They contain licenses and notices for TinyASR, TinyLID, TelegramMessenger models, Silero VAD, Glide examples, Rust libraries, LLVM, MinGW-w64 and Winpthreads.
 
-## macOS 0.18.1
+## macOS 0.19.0
 
 MX ORBIT ships as a compiled application. The following notices apply to third-party components. You can find the full texts in `MX ORBIT.app/Contents/Resources`.
 

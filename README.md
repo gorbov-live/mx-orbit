@@ -3,16 +3,18 @@
 [![MX ORBIT for Logitech MX Master. Watch the 48-second Mac demo in English.](media/en/cover.jpg)](https://gorbov-live.github.io/mx-orbit/en/#video)
 
 <p align="center">
-  <a href="https://github.com/gorbov-live/mx-orbit/releases/download/v0.18.1/MX-ORBIT-arm64.dmg"><img src="media/en/download.svg" width="216" height="48" alt="Download for Mac, DMG"></a>
-  <a href="https://github.com/gorbov-live/mx-orbit/releases/download/windows-v0.1.0-alpha.2/MX-ORBIT-Windows-x64-0.1.0-alpha.2.zip"><img src="media/en/windows.svg" width="252" height="48" alt="Download Windows Alpha 2, ZIP"></a><br>
-  <a href="https://github.com/gorbov-live/mx-orbit/releases/tag/v0.18.1"><strong>Mac 0.18.1</strong></a> · macOS 26+ · Apple Silicon · 45.8 MB<br>
-  <a href="https://github.com/gorbov-live/mx-orbit/releases/tag/windows-v0.1.0-alpha.2"><strong>Windows Alpha 2</strong></a> · Windows 10 22H2 or 11 · x64 · 40.5 MB<br>
-  <a href="#set-up-on-mac">Mac setup</a> · <a href="#windows-alpha-2">Windows setup</a> · <a href="https://gorbov-live.github.io/mx-orbit/en/#video">Watch the demo</a> · <a href="https://gorbov-live.github.io/mx-orbit/en/#faq">FAQ</a>
+  <a href="https://github.com/gorbov-live/mx-orbit/releases/download/v0.19.0/MX-ORBIT-0.19.0-arm64.dmg"><img src="media/en/download.svg" width="216" height="48" alt="Download for Mac, DMG"></a>
+  <a href="https://github.com/gorbov-live/mx-orbit/releases/download/windows-v0.1.0-alpha.3/MX-ORBIT-Windows-x64-0.1.0-alpha.3.zip"><img src="media/en/windows.svg" width="252" height="48" alt="Download Windows Alpha 3, ZIP"></a><br>
+  <a href="https://github.com/gorbov-live/mx-orbit/releases/tag/v0.19.0"><strong>Mac 0.19.0</strong></a> · macOS 26+ · Apple Silicon · 45.9 MB<br>
+  <a href="https://github.com/gorbov-live/mx-orbit/releases/tag/windows-v0.1.0-alpha.3"><strong>Windows Alpha 3</strong></a> · Windows 10 22H2 or 11 · x64 · 40.5 MB<br>
+  <a href="#set-up-on-mac">Mac setup</a> · <a href="#windows-alpha-3">Windows setup</a> · <a href="https://gorbov-live.github.io/mx-orbit/en/#video">Watch the demo</a> · <a href="https://gorbov-live.github.io/mx-orbit/en/#faq">FAQ</a>
 </p>
 
 **MX ORBIT** puts a radial menu under your pointer. Hold the thumb button on a Logitech MX Master to open the menu, or keep it down and scroll to switch apps. You can also hold the scroll wheel to dictate a message offline.
 
-**The app interface is in Russian.** Both builds recognize English and Russian speech. The instructions below pair English descriptions with the labels you’ll see in the app. [Set up English dictation](#english-dictation) · [Download the one-page Mac guide](media/en/MX-ORBIT-Setup.pdf)
+**New in Mac 0.19.0 and Windows Alpha 3** · The app opens in Russian if it’s your system’s primary language and in English otherwise. Switch languages instantly in **Settings → App language** on Mac or **Language** in the Windows sidebar. Your mappings and dictation language stay the same.
+
+[Set up English dictation](#english-dictation) · [Mac setup guide (PDF)](https://gorbov-live.github.io/mx-orbit/media/en/MX-ORBIT-Setup.pdf) · [Mac release notes](https://github.com/gorbov-live/mx-orbit/releases/tag/v0.19.0) · [Windows release notes](https://github.com/gorbov-live/mx-orbit/releases/tag/windows-v0.1.0-alpha.3)
 
 ## What you can do on Mac
 
@@ -25,49 +27,44 @@
 | [Run a voice command](https://gorbov-live.github.io/mx-orbit/en/#commands) | Say “Find on page” in Chrome, “Find files” in Finder or “Search tools” in Blender. Check the proposed action and confirm. |
 | [Map a gesture per app](https://gorbov-live.github.io/mx-orbit/en/#custom) | Assign a folder, file, URL, app, keyboard shortcut or Apple shortcut. Change one mapping and keep all your other defaults. |
 
-## New in Mac 0.18.1
+## Buttons and macros on Mac
 
-**Three actions per side button.** Open Buttons (Кнопки) and choose an app. Assign a click, double-click and hold. For example, in Figma you could use the same button to open Quick Actions, bring up a window list or run a macro. Set up the thumb button in Gestures (Жесты). Its double-click is unassigned by default.
+**Three actions per side button.** Open Buttons and choose an app. Assign a click, double-click and hold. For example, in Figma you could use the same button to open Quick Actions, bring up a window list or run a macro. Set up the thumb button in Gestures. Its double-click is unassigned by default.
 
-**Macros with up to 16 steps.** Choose Назначить → Действие → Макрос → Добавить шаг (Assign → Action → Macro → Add step). Combine keystrokes, delays, macOS shortcuts and local AppleScript files. Check the target app and steps before selecting Выполнить (Run). Esc stops future steps. It can’t undo completed ones. Only use scripts and shortcuts you trust. They can change files and access the network.
+**Macros with up to 16 steps.** Choose Assign → Action → Macro → Add step. Combine keystrokes, delays, macOS shortcuts and local AppleScript files. Check the target app and steps before selecting Run. Esc stops future steps. It can’t undo completed ones. Only use scripts and shortcuts you trust. They can change files and access the network.
 
-**Experimental haptics.** On a compatible MX Master 4 over Bluetooth, open Кнопки → Тактильный отклик (Buttons → Haptic feedback). This option is off by default and has only been tested in simulation. It’s unavailable on the 3S or through a receiver.
-
-Version 0.18.1 also fixes the first-save warning, cancels delayed clicks when a window change is detected and checks the target before each macro step. [Release notes](https://github.com/gorbov-live/mx-orbit/releases/tag/v0.18.1)
+**Experimental haptics.** On a compatible MX Master 4 over Bluetooth, open Buttons → Haptic feedback. This option is off by default and has only been tested in simulation. It’s unavailable on the 3S or through a receiver.
 
 ## Set up on Mac
 
-1. **[Download the DMG](https://github.com/gorbov-live/mx-orbit/releases/download/v0.18.1/MX-ORBIT-arm64.dmg)** for macOS 26 or later on Apple Silicon. If updating, back up your profiles and quit the previous version first. Drag MX ORBIT to Applications and launch it from there. You may need to grant permissions again.
-2. **Check the build.** This download is signed locally and hasn’t been notarized by Apple. [Check the SHA-256 digest](https://github.com/gorbov-live/mx-orbit/releases/download/v0.18.1/SHA256SUMS). If you trust the copy but macOS can’t verify the developer, follow [Apple’s instructions](https://support.apple.com/en-us/guide/mac-help/mh40616/mac). Stop if macOS reports damage or malware.
-3. **Open MX ORBIT in the menu bar.** In Connection (Подключение), grant Input Monitoring for the gesture button and Accessibility for other buttons, window actions and text insertion. Screen access enables the glass refraction effect. For dictation, grant microphone access under Voice (Голос).
+1. **[Download the DMG](https://github.com/gorbov-live/mx-orbit/releases/download/v0.19.0/MX-ORBIT-0.19.0-arm64.dmg)** for macOS 26 or later on Apple Silicon. If updating, back up your profiles and quit the previous version first. Drag MX ORBIT to Applications and launch it from there. You may need to grant permissions again.
+2. **Check the build.** This download is signed locally and hasn’t been notarized by Apple. [Check the SHA-256 digest](https://github.com/gorbov-live/mx-orbit/releases/download/v0.19.0/MX-ORBIT-0.19.0-SHA256.txt). If you trust the copy but macOS can’t verify the developer, follow [Apple’s instructions](https://support.apple.com/en-us/guide/mac-help/mh40616/mac). Stop if macOS reports damage or malware.
+3. **Open MX ORBIT in the menu bar.** In Connection, grant Input Monitoring for the gesture button and Accessibility for other buttons, window actions and text insertion. Screen access enables the glass refraction effect. For dictation, grant microphone access under Voice.
 4. **Try the menu.** Hold the thumb button. Press Esc to dismiss. You can also open the menu with Control + Option + Command + O. Click the thumb button once to play or pause media.
 
 ### Connecting your mouse
 
-The Mac app recognizes the original MX Master, 2S, 3, 3S and 4. The thumb button was tested on a physical MX Master 3S over Bluetooth. Ten device variants were tested in simulation.
+The Mac app recognizes the original MX Master, 2S, 3, 3S and 4. In 0.18.1, the thumb button was tested on a physical MX Master 3S over Bluetooth. Ten device variants were tested in simulation.
 
-**Bluetooth LE.** Pair one MX Master. Wait for Кнопка подключена (Button connected). Direct control pauses the Options+ agent for all Logitech devices. On the MX Master 4, use the physical gesture button. The Actions Ring panel keeps its existing mapping. To pause, press Control + Option + Command + P. Keep your mouse on when quitting so MX ORBIT can restore the button and restart the agent if it was previously running.
+**Bluetooth LE.** Pair one MX Master. Wait for Thumb button connected. Direct control pauses the Options+ agent for all Logitech devices. On the MX Master 4, use the physical gesture button. The Actions Ring panel keeps its existing mapping. To pause, press Control + Option + Command + P. Keep your mouse on when quitting so MX ORBIT can restore the button and restart the agent if it was previously running.
 
-**Bolt or Unifying.** Open Подключение → Настроить мышь (Connection → Set up mouse). Enable receiver mode, select Кнопка меню (Menu button) and turn on Жесты на кнопке меню (Gestures on the menu button). Pick an extra button macOS recognizes. Options+ keeps the thumb button. These mappings apply to all mice while the receiver is connected and no MX Master is connected over Bluetooth.
+**Bolt or Unifying.** Open Connection → Set up mouse. Enable receiver mode, select Menu button and turn on Gestures on menu button. Pick an extra button macOS recognizes. Options+ keeps the thumb button. These mappings apply to all mice while the receiver is connected and no MX Master is connected over Bluetooth.
 
 ## English dictation
 
-| Platform | Select English in the Voice tab |
-| --- | --- |
-| Mac | Голос → Язык сеанса → **English** |
-| Windows | Голос → Язык распознавания → **English** |
+On either platform, choose **Voice → Speech language → English**. To keep the interface in English and dictate in Russian, select Russian here.
 
-English and Russian use the same bundled model. Each recording lasts up to a minute and uses a single language. Auto (Авто) detects the language at the start. Start another recording to switch languages.
+English and Russian use the same bundled model. Each recording lasts up to a minute and uses a single language. Auto detects the language at the start. Start another recording to switch languages.
 
-On Mac, dictation starts from the menu by default. Choose **Нажатие колеса** (Wheel press) in the Voice tab to replace middle-click while the mapping is active. Click a text field, hold the wheel down, wait for **Слушаю** (Listening) and say “Outline tomorrow’s presentation.” Release, then edit the draft. Choose **Вставить** (Insert), **Скопировать** (Copy) or Esc to cancel.
+On Mac, dictation starts from the menu by default. To dictate by holding the scroll wheel, select **Middle click** in the Voice tab. This takes over the usual middle-click action. Click a text field, hold the wheel down, wait for **Listening** and say “Outline tomorrow’s presentation.” Release, then edit the draft. Choose **Insert**, **Copy** or Esc to cancel.
 
 [![Draft of an English sentence recognized by the on-device model](media/en/draft.png)](https://gorbov-live.github.io/mx-orbit/en/#dictation)
 
-For voice commands, point to Команды (Commands) in the radial menu, then move out to the waveform. Try “Open Downloads” and click Выполнить (Run) to confirm. The microphone icon starts dictation instead. In dictation, those words remain text. Each app can have its own phrases or disabled commands.
+For voice commands, point to Commands in the radial menu, then move out to the waveform. Try “Open Downloads” and click Run to confirm. The microphone icon starts dictation instead. In dictation, those words remain text. Each app can have its own phrases or disabled commands.
 
 ## Wheels and profiles
 
-In Колёса → Все программы → Готовые назначения… (Wheels → All apps → Presets), review up to 12 thumb-wheel assignments. Existing app-specific settings are preserved. For [Liquid Glass dials](https://gorbov-live.github.io/mx-orbit/en/#studio), scroll over the speaker in the global menu.
+In Wheels → All apps → Presets…, review up to 12 thumb-wheel assignments. Existing app-specific settings are preserved. For [Liquid Glass dials](https://gorbov-live.github.io/mx-orbit/en/#studio), scroll over the speaker in the global menu.
 
 <p align="center">
   <a href="https://gorbov-live.github.io/mx-orbit/en/#studio"><img src="media/dial-volume.png" width="31%" alt="Mac volume dial"></a>
@@ -86,19 +83,21 @@ The Mac build includes a global menu and **17 editable app profiles**.
 
 Blender, Maya and SketchUp keep middle-click by default. Web versions of Figma and Canva use the browser profile. Check your shortcuts if you’ve changed the editor’s defaults.
 
-There are 13 thumb-button mappings on Mac. Choose from click, double-click, hold, eight directions and two scroll directions. Open Жесты → Проверить (Gestures → Test) to practice without triggering commands. To find an app shortcut, choose Команды → Загрузить меню (Commands → Load menu) and type part of the command name.
+There are 13 thumb-button mappings on Mac. Choose from click, double-click, hold, eight directions and two scroll directions. Open Gestures → Test to practice without triggering commands. To find an app shortcut, choose Commands → Load menu and type part of the command name.
 
-## Windows Alpha 2
+<a id="windows-alpha-2"></a>
+
+## Windows Alpha 3
 
 **Early test build for Windows 10 22H2 or Windows 11 x64.** This unsigned build was tested in Wine on Mac. Testing on a physical Windows PC with an MX Master is still pending.
 
-1. [Download the ZIP](https://github.com/gorbov-live/mx-orbit/releases/download/windows-v0.1.0-alpha.2/MX-ORBIT-Windows-x64-0.1.0-alpha.2.zip) and extract the whole folder. Keep `Models` next to `MX ORBIT.exe`. Run the app as a standard user. Keep Windows security protections enabled.
-2. For one MX Master on Bluetooth, choose Управление → Кнопка жестов → Под большим пальцем (Controls → Gesture button → Thumb button). This version leaves Options+ running. If the thumb button is busy or you use Bolt or Unifying, choose a side button.
-3. Click Включить (Enable), then Жесты → Проверить жесты (Gestures → Test gestures). By default the app remaps Back and middle-click on all mice. Choose Не назначена (Unassigned) to keep a button’s usual action.
+1. [Download the ZIP](https://github.com/gorbov-live/mx-orbit/releases/download/windows-v0.1.0-alpha.3/MX-ORBIT-Windows-x64-0.1.0-alpha.3.zip) and extract the whole folder. Keep `Models` next to `MX ORBIT.exe`. Run the app as a standard user. Keep Windows security protections enabled.
+2. For one MX Master on Bluetooth, choose Controls → Gesture button → Thumb button. This version leaves Options+ running. If the thumb button is busy or you use Bolt or Unifying, choose a side button.
+3. Click Enable, then Gestures → Test gestures. By default the app remaps Back and middle-click on all mice. Choose Unassigned to keep a button’s usual action.
 
-Use Ctrl + Alt + O to open the menu. Alpha 2 includes eight gesture directions, an app switcher, dictation and voice commands. Try “Open File Explorer” in command mode. For Chrome and Codex, copy the draft and paste manually. Background refraction is optional under Управление → Liquid Glass.
+Use Ctrl + Alt + O to open the menu. Alpha 3 includes eight gesture directions, an app switcher, dictation and voice commands. Try “Open File Explorer” in command mode. For Chrome and Codex, copy the draft and paste manually. Background refraction is optional under Controls → Liquid Glass.
 
-[Windows release notes](https://github.com/gorbov-live/mx-orbit/releases/tag/windows-v0.1.0-alpha.2) · [ZIP checksum](https://github.com/gorbov-live/mx-orbit/releases/download/windows-v0.1.0-alpha.2/MX-ORBIT-Windows-x64-0.1.0-alpha.2.zip.sha256)
+[Windows release notes](https://github.com/gorbov-live/mx-orbit/releases/tag/windows-v0.1.0-alpha.3) · [ZIP checksum](https://github.com/gorbov-live/mx-orbit/releases/download/windows-v0.1.0-alpha.3/MX-ORBIT-Windows-x64-0.1.0-alpha.3.zip.sha256)
 
 ## Privacy
 

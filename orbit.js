@@ -6,19 +6,19 @@ const languageSwitch = document.querySelector('.lang-switch');
 const otherPage = new URL(languageSwitch.href);
 function syncLanguageLink() {
   const section = location.hash;
-  otherPage.hash = section === '#english' ? '#dictation' : section;
+  otherPage.hash = section === '#english' ? '#language' : section;
   languageSwitch.href = otherPage.href;
 }
 function showLanguageHelp() {
-  if (!english || location.hash !== '#english') return;
-  const help = document.getElementById('english');
+  if (!['#language', '#english'].includes(location.hash)) return;
+  const help = document.getElementById('language');
   help.open = true;
   help.scrollIntoView({block:'start'});
 }
 window.addEventListener('hashchange', syncLanguageLink);
 window.addEventListener('hashchange', showLanguageHelp);
 document.querySelector('.language-note')?.addEventListener('click', () => {
-  if (location.hash === '#english') showLanguageHelp();
+  if (location.hash === '#language') showLanguageHelp();
 });
 syncLanguageLink();
 showLanguageHelp();
@@ -104,7 +104,7 @@ function showPic(id, name, alt) {
 const menuCopy = {
   menu: $('#menu-copy').textContent,
   premiere: tr('В Premiere Pro 26 можно поставить маркер, выбрать ракурс или разрезать клип. Изменения требуют подтверждения.', 'In Premiere Pro 26, add a marker, change the view or cut a clip. Review and confirm changes before they run.'),
-  codex: tr('В Codex выберите «Промпты» и вставьте запрос на план или проверку кода. Отправляете его вы.', 'Choose Prompts (Промпты) in Codex to insert a request for a plan or a code review. You press Send.')
+  codex: tr('В Codex выберите «Промпты» и вставьте запрос на план или проверку кода. Отправляете его вы.', 'Choose Prompts in Codex to insert a request for a plan or a code review. You press Send.')
 };
 selectGroup('[data-menu]', b => {
   showPic('#menu-pic', b.dataset.menu, tr('Круговое меню ', 'Radial menu · ') + b.textContent);
@@ -316,8 +316,8 @@ showLinkedFilm();
 
 const dialExamples = {
   volume: [$('#dial-caption').textContent, $('#dial-example').alt],
-  timeline: [tr('В Premiere Pro крутите колесо над «Таймлайном». Число +3 означает три шага увеличения масштаба.', 'Scroll over Timeline (Таймлайн) in Premiere Pro. The +3 means you’ve zoomed in three steps.'), tr('Масштаб таймлайна, три шага увеличения', 'Timeline zoomed in three steps')],
-  devices: [tr('В меню «Звук» крутите колесо над «Выходом звука». Отпустите кнопку, чтобы выбрать устройство. Esc отменяет выбор.', 'In Sound (Звук), scroll over Audio Output (Выход звука). Release to select a device or press Esc to cancel.'), tr('Выбор выхода звука, динамики MacBook Pro', 'MacBook Pro speakers selected as audio output')]
+  timeline: [tr('В Premiere Pro крутите колесо над «Таймлайном». Число +3 означает три шага увеличения масштаба.', 'Scroll over Timeline in Premiere Pro. The +3 means you’ve zoomed in three steps.'), tr('Масштаб таймлайна, три шага увеличения', 'Timeline zoomed in three steps')],
+  devices: [tr('В меню «Звук» крутите колесо над «Выходом звука». Отпустите кнопку, чтобы выбрать устройство. Esc отменяет выбор.', 'In Audio, scroll over Audio output. Release to select a device or press Esc to cancel.'), tr('Выбор выхода звука, динамики MacBook Pro', 'MacBook Pro speakers selected as audio output')]
 };
 selectGroup('[data-dial]', button => {
   const name = button.dataset.dial;
