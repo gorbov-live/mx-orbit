@@ -1,5 +1,28 @@
 'use strict';
 
+const english = document.documentElement.lang === 'en';
+const tr = (ru, en) => english ? en : ru;
+const languageSwitch = document.querySelector('.lang-switch');
+const otherPage = new URL(languageSwitch.href);
+function syncLanguageLink() {
+  const section = location.hash;
+  otherPage.hash = section === '#english' ? '#dictation' : section;
+  languageSwitch.href = otherPage.href;
+}
+function showLanguageHelp() {
+  if (!english || location.hash !== '#english') return;
+  const help = document.getElementById('english');
+  help.open = true;
+  help.scrollIntoView({block:'start'});
+}
+window.addEventListener('hashchange', syncLanguageLink);
+window.addEventListener('hashchange', showLanguageHelp);
+document.querySelector('.language-note')?.addEventListener('click', () => {
+  if (location.hash === '#english') showLanguageHelp();
+});
+syncLanguageLink();
+showLanguageHelp();
+
 const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
 
@@ -29,6 +52,7 @@ function openExample(target, scroll = true) {
   activateTab(target);
   const fragment = '#' + target.dataset.feature;
   if (location.hash !== fragment) history.replaceState(null, '', fragment);
+  syncLanguageLink();
   if (!scroll) return;
   const panel = document.getElementById(target.getAttribute('aria-controls'));
   panel.tabIndex = -1;
@@ -72,42 +96,44 @@ function selectGroup(selector, changed) {
 }
 function showPic(id, name, alt) {
   const picture = $(id);
-  picture.src = 'media/' + name + '.png';
+  const media = english ? '../media/' : 'media/';
+  const local = english && id === '#voice-pic' ? 'en/' : '';
+  picture.src = media + local + name + '.png';
   picture.alt = alt;
 }
 const menuCopy = {
   menu: $('#menu-copy').textContent,
-  premiere: 'В Premiere Pro 26 можно поставить маркер, выбрать ракурс или разрезать клип. Изменения требуют подтверждения.',
-  codex: 'В Codex выберите «Промпты» и вставьте запрос на план или проверку кода. Отправляете его вы.'
+  premiere: tr('В Premiere Pro 26 можно поставить маркер, выбрать ракурс или разрезать клип. Изменения требуют подтверждения.', 'In Premiere Pro 26, add a marker, change the view or cut a clip. Review and confirm changes before they run.'),
+  codex: tr('В Codex выберите «Промпты» и вставьте запрос на план или проверку кода. Отправляете его вы.', 'Choose Prompts (Промпты) in Codex to insert a request for a plan or a code review. You press Send.')
 };
 selectGroup('[data-menu]', b => {
-  showPic('#menu-pic', b.dataset.menu, 'Круговое меню ' + b.textContent);
+  showPic('#menu-pic', b.dataset.menu, tr('Круговое меню ', 'Radial menu · ') + b.textContent);
   $('#menu-copy').textContent = menuCopy[b.dataset.menu];
 });
-const directions = ['Стол слева','Громче','Стол справа','Вперёд','Назад','Mission Control','Тише','Показать рабочий стол'];
+const directions = [tr('Стол слева', 'Desktop left'),tr('Громче', 'Volume up'),tr('Стол справа', 'Desktop right'),tr('Вперёд', 'Forward'),tr('Назад', 'Back'),'Mission Control',tr('Тише', 'Volume down'),tr('Показать рабочий стол', 'Show desktop')];
 selectGroup('.motion button', (b,i) => {
   $('#direction').textContent = directions[i];
   $('.hint').textContent = ({
-    0: 'При стандартных сочетаниях macOS',
-    2: 'При стандартных сочетаниях macOS',
-    5: 'При стандартных сочетаниях macOS',
-    7: 'При стандартных сочетаниях macOS',
-    3: 'Вне браузера — следующее окно',
-    4: 'Вне браузера — предыдущее окно'
-  })[i] || 'Выберите направление';
+    0: tr('При стандартных сочетаниях macOS', 'Uses the default macOS shortcuts'),
+    2: tr('При стандартных сочетаниях macOS', 'Uses the default macOS shortcuts'),
+    5: tr('При стандартных сочетаниях macOS', 'Uses the default macOS shortcuts'),
+    7: tr('При стандартных сочетаниях macOS', 'Uses the default macOS shortcuts'),
+    3: tr('Вне браузера — следующее окно', 'Next window outside the browser'),
+    4: tr('Вне браузера — предыдущее окно', 'Previous window outside the browser')
+  })[i] || tr('Выберите направление', 'Choose a direction');
 });
-const apps = [['switcher','Blender'],['switcher-3','ChatGPT'],['switcher-4','Заметки']];
+const apps = [['switcher','Blender'],['switcher-3','ChatGPT'],['switcher-4',tr('Заметки', 'Notes')]];
 let appIndex = 0;
 function step(delta) {
   appIndex = (appIndex + delta + apps.length) % apps.length;
   const [file, name] = apps[appIndex];
-  showPic('#app-pic', file, 'В карусели выбрано приложение ' + name);
+  showPic('#app-pic', file, tr('В карусели выбрано приложение ', 'Selected app · ') + name);
   $('#current-app').textContent = name;
 }
 $('#next').onclick = () => step(1);
 $('#prev').onclick = () => step(-1);
 selectGroup('[data-voice]', b => {
-  showPic('#voice-pic', b.dataset.voice, b.dataset.voice === 'draft' ? 'Проверка текста перед вставкой' : 'Черновик фразы во время диктовки');
+  showPic('#voice-pic', b.dataset.voice, b.dataset.voice === 'draft' ? tr('Проверка текста перед вставкой', 'English draft ready for review') : tr('Черновик фразы во время диктовки', 'Live English transcript as you speak'));
 });
 selectGroup('[data-mode]', b => {
   for (const id of ['ble','usb']) document.getElementById(id).hidden = b.dataset.mode !== id;
@@ -115,19 +141,23 @@ selectGroup('[data-mode]', b => {
 
 const examplesByApp = {
   spoken: {
-    chrome: ['Найти на странице', '⌘F'],
-    finder: ['Поиск файлов', '⌘F'],
-    blender: ['Поиск инструментов', 'F3']
+    chrome: [tr('Найти на странице', 'Find in page'), '⌘F'],
+    finder: [tr('Поиск файлов', 'Search files'), '⌘F'],
+    blender: [tr('Поиск инструментов', 'Tool search'), 'F3']
   },
   custom: {
-    premiere: ['Поставить маркер', 'M'],
-    blender: ['Выделенное в кадр', 'Num .'],
-    finder: ['Быстрый просмотр', 'Пробел']
+    premiere: [tr('Поставить маркер', 'Add marker'), 'M'],
+    blender: [tr('Выделенное в кадр', 'Frame selected'), 'Num .'],
+    finder: [tr('Быстрый просмотр', 'Quick Look'), tr('Пробел', 'Space')]
   }
 };
 for (const [mode, choices] of Object.entries(examplesByApp)) {
   selectGroup('[data-' + mode + ']', button => {
     const [label, shortcut] = choices[button.dataset[mode]];
+    if (english && mode === 'spoken') {
+      const phrase = {chrome:'Find on page', finder:'Find files', blender:'Search tools'};
+      $('#spoken-phrase').textContent = '“' + phrase[button.dataset.spoken] + '”';
+    }
     $('#' + mode + '-result').textContent = label;
     $('#' + mode + '-keys').textContent = shortcut;
   });
@@ -145,7 +175,7 @@ function playFrom(seconds) {
 all('[data-film]').forEach(link => {
   link.addEventListener('click', event => {
     if ((link.tagName === 'A') && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
-    if (typeof film.showModal !== 'function') { location.href = 'media/demo.mp4#t=' + link.dataset.film; return; }
+    if (typeof film.showModal !== 'function') { location.href = video.src + '#t=' + link.dataset.film; return; }
     event.preventDefault();
     playFrom(Number(link.dataset.film));
   });
@@ -156,6 +186,7 @@ video.addEventListener('timeupdate', () => {
   jumps.forEach(button => button.classList.toggle('active', button === current));
 });
 $('.dismiss').onclick = () => film.close();
+film.addEventListener('cancel', () => video.pause());
 film.addEventListener('close', () => video.pause());
 film.addEventListener('click', event => {
   if (event.target !== film) return;
@@ -164,7 +195,7 @@ film.addEventListener('click', event => {
 });
 
 // Inline cues also work without a network request for the subtitle file.
-const cues = [
+const cues = english ? [[0.14, 2.83, "I built a mouse app that takes dictation."], [3.05, 5.78, "It’s MX Orbit, for the MX Master."], [6.21, 9.23, "I hold the thumb button,\nand there’s my menu."], [9.45, 12.85, "I can cut a clip in Premiere,\nor switch tabs in Chrome."], [13.18, 16.55, "Keep holding, and the scroll wheel\nswitches apps."], [17.02, 18.94, "Here’s my favorite part."], [19.23, 21.17, "I press the wheel and say,"], [21.8, 24.22, "“Outline tomorrow’s presentation.”"], [24.46, 27.89, "When I let go, I can edit the text\nor copy it."], [28.22, 31.27, "[Music picks up as the drafts appear]"], [31.39, 34.17, "[A message stays unsent]"], [34.45, 39.06, "[TinyASR · Telegram’s speech model]"], [39.29, 43.87, "[Speech recognition runs offline on Mac]"], [44.45, 45.94, "It’s MX Orbit."]] : [
   [
     2.98,
     6.16,
@@ -262,7 +293,7 @@ const cues = [
   ]
 ];
 if (window.VTTCue && video.addTextTrack) {
-  const captions = video.addTextTrack('subtitles', 'Русский', 'ru');
+  const captions = video.addTextTrack('subtitles', tr('Русский', 'English'), tr('ru', 'en'));
   captions.mode = 'hidden';
   for (const [start, end, text] of cues) captions.addCue(new VTTCue(start, end, text));
   captions.mode = 'disabled';
@@ -271,7 +302,7 @@ if (window.VTTCue && video.addTextTrack) {
 // A click on the repository cover opens the player without autoplay.
 function showLinkedFilm() {
   if (location.hash !== '#video' || film.open) return;
-  if (typeof film.showModal !== 'function') { location.href = 'media/demo.mp4'; return; }
+  if (typeof film.showModal !== 'function') { location.href = video.src; return; }
   film.showModal();
   video.preload = 'metadata';
   if (video.readyState > 0) video.currentTime = 0;
@@ -279,13 +310,14 @@ function showLinkedFilm() {
 window.addEventListener('hashchange', showLinkedFilm);
 film.addEventListener('close', () => {
   if (location.hash === '#video') history.replaceState(null, '', location.pathname + location.search);
+  syncLanguageLink();
 });
 showLinkedFilm();
 
 const dialExamples = {
   volume: [$('#dial-caption').textContent, $('#dial-example').alt],
-  timeline: ['В Premiere Pro крутите колесо над «Таймлайном». Число +3 означает три шага увеличения масштаба.', 'Масштаб таймлайна, три шага увеличения'],
-  devices: ['В меню «Звук» крутите колесо над «Выходом звука». Отпустите кнопку, чтобы выбрать устройство. Esc отменяет выбор.', 'Выбор выхода звука, динамики MacBook Pro']
+  timeline: [tr('В Premiere Pro крутите колесо над «Таймлайном». Число +3 означает три шага увеличения масштаба.', 'Scroll over Timeline (Таймлайн) in Premiere Pro. The +3 means you’ve zoomed in three steps.'), tr('Масштаб таймлайна, три шага увеличения', 'Timeline zoomed in three steps')],
+  devices: [tr('В меню «Звук» крутите колесо над «Выходом звука». Отпустите кнопку, чтобы выбрать устройство. Esc отменяет выбор.', 'In Sound (Звук), scroll over Audio Output (Выход звука). Release to select a device or press Esc to cancel.'), tr('Выбор выхода звука, динамики MacBook Pro', 'MacBook Pro speakers selected as audio output')]
 };
 selectGroup('[data-dial]', button => {
   const name = button.dataset.dial;

@@ -1,0 +1,59 @@
+1
+00:00:00,140 --> 00:00:02,830
+I built a mouse app that takes dictation.
+
+2
+00:00:03,050 --> 00:00:05,780
+It’s MX Orbit, for the MX Master.
+
+3
+00:00:06,210 --> 00:00:09,230
+I hold the thumb button,
+and there’s my menu.
+
+4
+00:00:09,450 --> 00:00:12,850
+I can cut a clip in Premiere,
+or switch tabs in Chrome.
+
+5
+00:00:13,180 --> 00:00:16,550
+Keep holding, and the scroll wheel
+switches apps.
+
+6
+00:00:17,020 --> 00:00:18,940
+Here’s my favorite part.
+
+7
+00:00:19,230 --> 00:00:21,170
+I press the wheel and say,
+
+8
+00:00:21,800 --> 00:00:24,220
+“Outline tomorrow’s presentation.”
+
+9
+00:00:24,460 --> 00:00:27,890
+When I let go, I can edit the text
+or copy it.
+
+10
+00:00:28,220 --> 00:00:31,270
+[Music picks up as the drafts appear]
+
+11
+00:00:31,390 --> 00:00:34,170
+[A message stays unsent]
+
+12
+00:00:34,450 --> 00:00:39,060
+[TinyASR · Telegram’s speech model]
+
+13
+00:00:39,290 --> 00:00:43,870
+[Speech recognition runs offline on Mac]
+
+14
+00:00:44,450 --> 00:00:45,940
+It’s MX Orbit.

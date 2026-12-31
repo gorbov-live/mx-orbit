@@ -5,10 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0c0d0f">
+  <link rel="alternate" hreflang="ru" href="https://gorbov-live.github.io/mx-orbit/">
+  <link rel="alternate" hreflang="en" href="https://gorbov-live.github.io/mx-orbit/en/">
+  <link rel="alternate" hreflang="x-default" href="https://gorbov-live.github.io/mx-orbit/en/">
   <link rel="canonical" href="https://gorbov-live.github.io/mx-orbit/">
   <meta property="og:url" content="https://gorbov-live.github.io/mx-orbit/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
   <meta property="og:title" content="MX ORBIT для Mac и Windows">
   <meta property="og:description" content="Круговое меню, жесты и локальная диктовка для Logitech MX Master.">
   <meta property="og:image" content="https://gorbov-live.github.io/mx-orbit/media/cover.jpg">
@@ -18,8 +22,8 @@
   <title>MX ORBIT — жесты и диктовка для MX Master на Mac и Windows</title>
   <meta name="description" content="Открывайте меню у курсора, переключайте приложения колесом и диктуйте без интернета. Скачайте MX ORBIT для Mac или тестовую версию для Windows x64.">
   <link rel="icon" type="image/png" href="media/icon.png">
-  <link rel="stylesheet" href="orbit.css?v=4">
-  <script defer src="orbit.js?v=3"></script>
+  <link rel="stylesheet" href="orbit.css?v=5">
+  <script defer src="orbit.js?v=5"></script>
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -42,7 +46,7 @@
   <nav class="wrap" aria-label="Основное меню">
     <a class="brand" href="#top"><img alt="" src="media/icon.png" width="46" height="46">MX ORBIT</a>
     <div class="links"><a href="#about">Возможности</a><a href="#install">Установка</a><a href="#faq">Вопросы</a></div>
-    <a class="readme" href="https://github.com/gorbov-live/mx-orbit#readme"><svg aria-hidden="true"><use href="#book"/></svg>GitHub<svg aria-hidden="true"><use href="#open"/></svg></a>
+    <div class="top-tools"><a href="en/" class="lang-switch" hreflang="en" lang="en" aria-label="Перейти на английский"><span>English</span><b>EN</b></a><a class="readme" href="https://github.com/gorbov-live/mx-orbit#readme"><svg aria-hidden="true"><use href="#book"/></svg>GitHub<svg aria-hidden="true"><use href="#open"/></svg></a></div>
   </nav>
 </header>
 <main>
@@ -292,7 +296,7 @@
       <details><summary>Можно ли вернуть обычный средний клик?</summary><p>На Mac откройте «Колёса», выберите приложение и включите «Оставить нажатие колеса программе». Для Blender, Maya и SketchUp это уже включено по умолчанию.</p><p>В разделе «Голос» выберите «Только из меню». Проверьте, чтобы нажатие колеса было свободно и в настройках кнопки меню. При совпадении назначений меню имеет приоритет. Системные назначения действуют на всех мышах.</p></details>
       <details><summary>Как проверить жесты без запуска команд?</summary><p>Откройте «Жесты» → «Проверить» и оставьте окно MX ORBIT активным. Приложение покажет, какой жест распознало. Чтобы вернуться к работе, нажмите «Готово».</p></details>
       <details><summary>Как приостановить управление?</summary><p>Нажмите <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>P</kbd> или выберите паузу в строке меню. При завершении сеанса MX ORBIT попытается вернуть прежнее назначение кнопки и запустить ранее работавший агент Options+. Оставьте мышь включённой до завершения.</p></details>
-      <details><summary>Как проверить скачанный файл?</summary><p>Сравните контрольную сумму DMG со значением ниже. В Терминале введите <code>shasum -a 256</code>, добавьте пробел, перетащите файл в окно Терминала и нажмите Return.</p><code class="hash">9eb2af3e1574936d65268197a4e3509a254adf3ff069de6a855e7cc36207e4ed</code></details>
+      <details><summary>Как проверить скачанный файл?</summary><p>Сравните контрольную сумму DMG со значением ниже. В Терминале введите <code>shasum -a 256</code>, добавьте пробел, перетащите файл в окно Терминала и нажмите Return.</p><code class="hash">ca8c61cb3c0b4fb921744340d006c5c74d33f8434d4390fe349bd7f482cc8b6a</code></details>
     </div>
   </section>
 </main>
@@ -304,7 +308,7 @@
   <div class="film-head"><h2 id="film-title">MX ORBIT в работе</h2><button class="dismiss" aria-label="Закрыть видео" autofocus><svg aria-hidden="true"><use href="#cross"/></svg></button></div>
   <video src="media/demo.mp4" poster="media/poster.png" controls playsinline preload="none" aria-label="Демонстрация MX ORBIT, 48 секунд"></video>
   <div class="film-nav"><button data-jump="0">С начала</button><button data-jump="8">Меню</button><button data-jump="13.1">Колесо</button><button data-jump="19.24">Диктовка</button></div>
-  <p>В ролике показана версия 0.15.1. <a href="media/subtitles.srt" download>Субтитры</a> · <a href="https://github.com/gorbov-live/mx-orbit#о-ролике">О ролике</a></p>
+  <p>В ролике показана версия 0.15.1. <a href="media/subtitles.srt" download>Субтитры</a> · <a href="https://github.com/gorbov-live/mx-orbit/blob/main/README.ru.md#о-ролике">О ролике</a></p>
 </dialog>
 </body>
 </html>

@@ -1,24 +1,26 @@
-# Сторонние компоненты MX ORBIT
+**English** · [Русский](THIRD_PARTY.ru.md)
+
+# MX ORBIT third-party notices
 
 ## Windows 0.1.0 Alpha 2
 
-В ZIP рядом с программой находятся папки `Licenses` и `Models`. В них включены лицензии и уведомления для TinyASR, TinyLID, моделей TelegramMessenger и Silero VAD, примеров Glide, библиотек Rust, LLVM, MinGW-w64 и Winpthreads.
+The ZIP includes `Licenses` and `Models` folders alongside the app. They contain licenses and notices for TinyASR, TinyLID, TelegramMessenger models, Silero VAD, Glide examples, Rust libraries, LLVM, MinGW-w64 and Winpthreads.
 
 ## macOS 0.18.1
 
-MX ORBIT распространяется в виде готового приложения. Эта страница перечисляет условия для сторонних компонентов. Внутри MX ORBIT.app их тексты находятся в папке `Contents/Resources`.
+MX ORBIT ships as a compiled application. The following notices apply to third-party components. You can find the full texts in `MX ORBIT.app/Contents/Resources`.
 
-| Компонент | Лицензия и уведомления |
+| Component | License and notices |
 | --- | --- |
-| [TinyASR и TinyLID](https://github.com/dkaraush/tinyasr/tree/c2e03f26442ab2e4b9e14c3919a85eede2f86d84) | Apache-2.0 · `LICENSE-TinyASR` |
-| [Модели TelegramMessenger/TinyASR](https://huggingface.co/TelegramMessenger/TinyASR/tree/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239) | Apache-2.0 · `Models/LICENSE` |
+| [TinyASR and TinyLID](https://github.com/dkaraush/tinyasr/tree/c2e03f26442ab2e4b9e14c3919a85eede2f86d84) | Apache-2.0 · `LICENSE-TinyASR` |
+| [TelegramMessenger/TinyASR models](https://huggingface.co/TelegramMessenger/TinyASR/tree/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239) | Apache-2.0 · `Models/LICENSE` |
 | [Silero VAD](https://github.com/snakers4/silero-vad) | MIT · `Models/LICENSE-Silero` |
-| [Примеры HID++ из Glide](https://github.com/AlborzAbutalebi/glide/tree/02ff3b584770b2604bbb4cf8402e3b8d68312939) | MIT · © 2026 Alborz Abutalebi · `ThirdParty.md` |
-| Библиотеки Rust | `Rust-COPYRIGHT-library.html` |
+| [Glide HID++ examples](https://github.com/AlborzAbutalebi/glide/tree/02ff3b584770b2604bbb4cf8402e3b8d68312939) | MIT · © 2026 Alborz Abutalebi · `ThirdParty.md` |
+| Rust libraries | `Rust-COPYRIGHT-library.html` |
 
-## Дополнительное уведомление для TinyLID
+## Additional TinyLID notice
 
-В [конфигурации TinyLID](https://huggingface.co/TelegramMessenger/TinyASR/blob/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239/checkpoints/float32/tinylid/config.json) упоминается базовая модель openai/whisper-tiny. Здесь приведён [текст лицензии OpenAI](https://github.com/openai/whisper/blob/main/LICENSE).
+The [TinyLID configuration](https://huggingface.co/TelegramMessenger/TinyASR/blob/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239/checkpoints/float32/tinylid/config.json) references openai/whisper-tiny as the base model. The [OpenAI license](https://github.com/openai/whisper/blob/main/LICENSE) follows.
 
     MIT License
 
